@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARC — 25 de ani · Sunburst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#FAFAF9;color:#1A1A1A;overflow:hidden;height:100vh}
+
+/* HEADER */
+#header{position:fixed;top:0;left:0;right:0;height:52px;z-index:100;background:#fff;border-bottom:1px solid #E8E8E6;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+#arc-brand{display:flex;align-items:baseline;gap:8px}
+#arc-logo{font-size:17px;font-weight:700;letter-spacing:.12em}
+#arc-sub{font-size:11px;font-weight:400;color:#888;letter-spacing:.04em}
+#controls{display:flex;align-items:center;gap:4px}
+.ctrl-btn{font-family:'Inter',sans-serif;font-size:10px;font-weight:500;padding:4px 10px;border:1px solid #D8D8D6;border-radius:14px;background:transparent;cursor:pointer;transition:all .2s;color:var(--c,#555);border-color:var(--c,#D8D8D6)}
+.ctrl-btn:hover{background:color-mix(in srgb,var(--c,#555) 10%,transparent)}
+.ctrl-btn.active{background:var(--c,#1A1A1A);color:#fff;border-color:var(--c,#1A1A1A)}
+.sep{width:1px;height:18px;background:#E8E8E6;margin:0 4px}
+#active-toggle{font-size:10px;color:#666;display:flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
+#active-toggle input{cursor:pointer;accent-color:#1A1A1A}
+
+/* CHART */
+#chart-container{position:fixed;top:52px;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}
+
+/* TOOLTIP */
+#tooltip{position:fixed;z-index:150;pointer-events:none;background:#fff;border:1px solid #E4E4E2;border-radius:8px;padding:10px 13px;box-shadow:0 4px 20px rgba(0,0,0,.1);font-size:11px;max-width:240px;opacity:0;transition:opacity .15s}
+#tooltip.visible{opacity:1}
+.tt-name{font-weight:700;margin-bottom:3px}.tt-cat{font-size:9px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}.tt-metric{font-size:10px;color:#555;line-height:1.5}.tt-metric strong{font-weight:600;color:#1A1A1A}
+
+/* BOTTOM SHEET */
+#popup-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0);transition:background .3s;pointer-events:none}
+#popup-overlay.visible{background:rgba(0,0,0,.3);pointer-events:auto}
+#popup-overlay.hidden{display:none}
+#popup{position:fixed;bottom:0;left:0;right:0;height:62vh;min-height:400px;background:#fff;border-radius:14px 14px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.12);transform:translateY(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);overflow-y:auto;z-index:201;padding:0 0 48px}
+#popup-overlay.visible #popup{transform:translateY(0)}
+#popup-handle{width:40px;height:4px;border-radius:2px;background:#D8D8D6;margin:12px auto 0}
+#popup-close{position:sticky;top:8px;float:right;margin-right:16px;font-size:22px;background:#F4F4F3;border:none;color:#888;cursor:pointer;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:5}
+#popup-close:hover{background:#E8E8E6;color:#333}
+#popup-inner{max-width:960px;margin:0 auto;padding:4px 36px 0}
+
+/* Popup content */
+#popup-name{font-size:22px;font-weight:700;margin-bottom:6px}
+#popup-meta{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.popup-tag{font-size:9px;font-weight:600;padding:3px 10px;border-radius:12px;text-transform:uppercase;letter-spacing:.04em}
+.popup-status{background:#F0F0EE;color:#555}
+.popup-years{font-size:11px;color:#888}
+#popup-overview{font-size:12.5px;line-height:1.65;color:#444;margin-bottom:22px}
+
+/* Area charts row */
+#popup-charts{display:flex;gap:16px;margin-bottom:22px}
+.chart-box{flex:1;background:#FAFAF9;border:1px solid #EEEEEC;border-radius:8px;padding:10px 12px 6px;min-width:0}
+.chart-title{font-size:8.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#999;margin-bottom:4px}
+.chart-val{font-size:13px;font-weight:700;margin-bottom:4px}
+.chart-svg{display:block;width:100%;height:70px}
+
+/* KPIs */
+.section-label{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#AAA;margin:18px 0 8px}
+#popup-kpis{display:flex;gap:10px;margin-bottom:4px}
+.kpi-card{flex:1;background:#FAFAF9;border:1px solid #EEEEEC;border-radius:8px;padding:10px;text-align:center}
+.kpi-val{font-size:15px;font-weight:700;margin-bottom:2px}
+.kpi-label{font-size:8.5px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:.04em}
+
+/* Timeline */
+.tl-row{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid #F4F4F3;font-size:11.5px}
+.tl-year{font-weight:700;min-width:34px}
+.tl-event{color:#444;line-height:1.45}
+
+/* Stories */
+.story-block{border-left:3px solid #E8E8E6;padding:10px 14px;margin-bottom:10px}
+.story-block h5{font-size:12.5px;font-weight:700;margin-bottom:4px}
+.story-block p{font-size:11.5px;line-height:1.6;color:#555}
+
+/* Legend */
+#legend{position:fixed;bottom:12px;left:20px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(4px);border:1px solid #EEEEEC;border-radius:8px;padding:7px 13px;font-size:8.5px;color:#888;display:flex;gap:14px;align-items:center}
+.legend-item{display:flex;align-items:center;gap:4px}
+.legend-swatch{width:9px;height:9px;border-radius:2px}
+</style>
+</head>
+<body>
+
+<div id="header">
+  <div id="arc-brand"><span id="arc-logo">ARC</span><span id="arc-sub">Proiecte Universe &middot; 25 de ani</span></div>
+  <div id="controls">
+    <button class="ctrl-btn active" data-metric="peopleReached" style="--c:#555">People reached</button>
+    <button class="ctrl-btn" data-metric="resourcesRON" style="--c:#555">Resources mobilised</button>
+    <button class="ctrl-btn" data-metric="orgsInvolved" style="--c:#555">Organisations</button>
+    <div class="sep"></div>
+    <button class="ctrl-btn active" data-cat="all" style="--c:#555">All</button>
+    <button class="ctrl-btn" data-cat="donation" style="--c:#D4870A">Donation</button>
+    <button class="ctrl-btn" data-cat="community" style="--c:#2D6A4F">Community</button>
+    <button class="ctrl-btn" data-cat="sector" style="--c:#2166AC">Sector</button>
+    <button class="ctrl-btn" data-cat="advocacy" style="--c:#762A83">Advocacy</button>
+    <button class="ctrl-btn" data-cat="emergency" style="--c:#C0392B">Emergency</button>
+    <button class="ctrl-btn" data-cat="corporate" style="--c:#1D7A7A">Corp./Youth</button>
+    <div class="sep"></div>
+    <label id="active-toggle"><input type="checkbox" id="active-only-check"> Active only</label>
+  </div>
+</div>
+
+<div id="chart-container"><svg id="sunburst-svg"></svg></div>
+<div id="tooltip"></div>
+
+<div id="popup-overlay" class="hidden">
+  <div id="popup">
+    <div id="popup-handle"></div>
+    <button id="popup-close">&times;</button>
+    <div id="popup-inner">
+      <h2 id="popup-name"></h2>
+      <div id="popup-meta"></div>
+      <p id="popup-overview"></p>
+      <div id="popup-charts"></div>
+      <div class="section-label">Key figures</div>
+      <div id="popup-kpis"></div>
+      <div class="section-label">Timeline</div>
+      <div id="popup-timeline"></div>
+      <div class="section-label">Stories</div>
+      <div id="popup-stories"></div>
+    </div>
+  </div>
+</div>
+
+<div id="legend">
+  <div class="legend-item"><div class="legend-swatch" style="background:#D4870A"></div>Donation</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#2D6A4F"></div>Community</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#2166AC"></div>Sector</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#762A83"></div>Advocacy</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#C0392B"></div>Emergency</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#1D7A7A"></div>Corp./Youth</div>
+  <span style="color:#555;font-weight:500;margin-left:2px">Click any arc to explore</span>
+</div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+// ═══════════════════════════════════════
+const CATS={
+  donation:{name:'Donation mechanisms',color:'#D4870A'},
+  community:{name:'Community infrastructure',color:'#2D6A4F'},
+  sector:{name:'Sector development',color:'#2166AC'},
+  advocacy:{name:'Advocacy / Fiscal',color:'#762A83'},
+  emergency:{name:'Emergency response',color:'#C0392B'},
+  corporate:{name:'Corporate / Youth',color:'#1D7A7A'}
+};
+
+// ═══════════════════════════════════════
+// INTERPOLATION
+// ═══════════════════════════════════════
+function interp(kp,s,e){
+  const sorted=[...kp].sort((a,b)=>a.year-b.year),res=[];
+  for(let y=s;y<=e;y++){
+    const ex=sorted.find(p=>p.year===y);
+    if(ex){res.push({year:y,value:ex.value});continue}
+    const bf=sorted.filter(p=>p.year<y).pop(),af=sorted.find(p=>p.year>y);
+    if(!bf&&af){res.push({year:y,value:af.value});continue}
+    if(bf&&!af){res.push({year:y,value:bf.value});continue}
+    if(bf&&af){const t=(y-bf.year)/(af.year-bf.year);res.push({year:y,value:bf.value+t*(af.value-bf.value)})}
+  }
+  return res;
+}
+
+// ═══════════════════════════════════════
+// PROJECTS
+// ═══════════════════════════════════════
+const PROJECTS=[
+{id:'sms',name:'picdebine.ro — SMS',shortName:'SMS',category:'donation',start:2012,end:2025,status:'active',
+  metricsKey:{
+    peopleReached:[{year:2012,value:2e5},{year:2014,value:1.8e6},{year:2016,value:3.2e6},{year:2018,value:4.2e6},{year:2020,value:4.8e6},{year:2022,value:5.76e6},{year:2025,value:5.76e6}],
+    resourcesRON:[{year:2012,value:2e6},{year:2015,value:25e6},{year:2017,value:45e6},{year:2020,value:59.97e6},{year:2022,value:76.4e6},{year:2025,value:80e6}],
+    orgsInvolved:[{year:2012,value:50},{year:2015,value:100},{year:2018,value:150},{year:2020,value:180},{year:2025,value:220}]
+  },
+  milestones:[{year:2014,title:'1M SMS',text:'First year exceeding 1M SMS donations'},{year:2017,title:'DV Hospital',text:'Dăruiește Viață: 11M RON — paediatric oncology hospital'},{year:2020,title:'COVID spike',text:'59.97M RON raised — crisis year record'},{year:2022,title:'Ukraine peak',text:'76.4M RON — all-time peak'}],
+  popup:{overview:"picdebine.ro is Romania's first unified donation platform. The SMS channel lets anyone donate by text. By 2024: 45M+ donations, €123M+ raised.",category:'Donation mechanisms',status:'Active',years:'2012–present',
+    metrics:[{label:'SMS/year',value:'5.76M'},{label:'Total raised',value:'€123M+'},{label:'Monthly donors',value:'557K+'}],
+    timeline:[{year:2012,event:'Platform launches'},{year:2014,event:'1M+ SMS in a year'},{year:2017,event:'Dăruiește Viață — 11M RON'},{year:2020,event:'COVID — 59.97M RON'},{year:2022,event:'Ukraine — 76.4M RON'}],
+    stories:[{title:'Building a hospital via SMS',text:'Dăruiește Viață raised 11M RON via SMS — ordinary people, single text messages, building Romania\'s first paediatric oncology hospital.'},{title:'MagiCamp: 100K in 3 weeks',text:'In 2022, MagiCamp reached 100,000 donors in three weeks. The platform made it measurable and unstoppable.'},{title:'Crisis infrastructure',text:'When COVID hit, the platform processed a donation surge in 48 hours. Eight years of infrastructure became Romania\'s emergency giving backbone.'}]}
+},
+{id:'dd',name:'picdebine.ro — Direct Debit',shortName:'Direct\nDebit',category:'donation',start:2011,end:2025,status:'active',
+  metricsKey:{
+    peopleReached:[{year:2011,value:5e3},{year:2013,value:2e4},{year:2015,value:4e4},{year:2018,value:6.5e4},{year:2022,value:81700},{year:2025,value:75e3}],
+    resourcesRON:[{year:2011,value:2e5},{year:2013,value:1.2e6},{year:2015,value:3.5e6},{year:2018,value:10e6},{year:2023,value:16.47e6},{year:2025,value:16e6}],
+    orgsInvolved:[{year:2011,value:10},{year:2013,value:30},{year:2017,value:200},{year:2022,value:557},{year:2025,value:557}]
+  },
+  milestones:[{year:2013,title:'95% retention',text:'95% donor retention — first full year'},{year:2018,title:'50K donors',text:'50,000 active monthly donors'},{year:2021,title:'WWF 1K',text:'WWF recruits 1,000 DD donors in one year'}],
+  popup:{overview:"The direct debit channel built Romania's largest recurring donor base — 557,000 monthly donors by 2024.",category:'Donation mechanisms',status:'Active',years:'2011–present',
+    metrics:[{label:'Monthly donors',value:'557K+'},{label:'Annual revenue',value:'16.5M RON'},{label:'Retention',value:'95%+'}],
+    timeline:[{year:2011,event:'DD channel launches'},{year:2013,event:'95% retention rate'},{year:2018,event:'50,000 monthly donors'},{year:2022,event:'81,700 — peak'}],
+    stories:[{title:'The predictability revolution',text:'Before recurring giving, NGOs planned month to month. 1,000 monthly donors means predictable income for years.'},{title:'WWF\'s 1,000-donor year',text:'WWF recruited 1,000 DD donors in one year — more than most Romanian NGOs had total.'},{title:'12-year relationship',text:'A donor from 2012 has given every month for 12+ years. The platform made it invisible.'}]}
+},
+{id:'cfs',name:'Community Foundations',shortName:'Community\nFoundations',category:'community',start:2008,end:2025,status:'active',
+  metricsKey:{
+    peopleReached:[{year:2008,value:5e3},{year:2011,value:1e5},{year:2013,value:8e5},{year:2015,value:4e6},{year:2017,value:8e6},{year:2018,value:9.5e6},{year:2025,value:9.5e6}],
+    resourcesRON:[{year:2008,value:2e5},{year:2012,value:3.5e6},{year:2015,value:9e6},{year:2018,value:16e6},{year:2024,value:18e6},{year:2025,value:18e6}],
+    orgsInvolved:[{year:2008,value:1},{year:2012,value:8},{year:2015,value:15},{year:2018,value:19},{year:2025,value:19}]
+  },
+  milestones:[{year:2012,title:'8 CFs',text:'8 community foundations active'},{year:2016,title:'50% Romania',text:'19 CFs cover 50% of population'},{year:2018,title:'Științescu',text:'Fondul Științescu: 126 projects, 15K students'}],
+  popup:{overview:"19 community foundations covering 50%+ of Romania. Each is an independent fund. Together: €18M+ distributed since 2008.",category:'Community infrastructure',status:'Active',years:'2008–present',
+    metrics:[{label:'Foundations',value:'19'},{label:'Coverage',value:'50%+'},{label:'Distributed',value:'€18M+'}],
+    timeline:[{year:2008,event:'First CF dialogue'},{year:2012,event:'8 CFs active'},{year:2016,event:'50% population'},{year:2018,event:'Fondul Științescu'}],
+    stories:[{title:'Fondul Științescu',text:'Cluj CF created a science fund — 126 projects, 15,000 students. Seeded by ARC\'s infrastructure.'},{title:'€25K in one evening',text:'TFN dinner: €25,000 raised for journalism. CF infrastructure made it possible.'},{title:'Crisis infrastructure',text:'During COVID and Ukraine, CFs were the fastest mechanism — trusted relationships built over a decade.'}]}
+},
+{id:'circles',name:'Donor Circles',shortName:'Donor\nCircles',category:'community',start:2013,end:2019,status:'evolved',
+  metricsKey:{
+    peopleReached:[{year:2013,value:50},{year:2015,value:1e3},{year:2017,value:800},{year:2019,value:600}],
+    resourcesRON:[{year:2013,value:5e3},{year:2015,value:5e4},{year:2017,value:1e5},{year:2019,value:8e4}],
+    orgsInvolved:[{year:2013,value:3},{year:2015,value:20},{year:2017,value:18},{year:2019,value:12}]
+  },
+  milestones:[{year:2015,title:'20+ circles',text:'20+ giving circles; 1,000+ members'},{year:2017,title:'€25K evening',text:'€25K raised in one evening for journalism'}],
+  popup:{overview:"Peer-to-peer giving groups. 15+ circles across Romania, 2013–2019. Model now adopted independently.",category:'Community infrastructure',status:'Evolved',years:'2013–2019',
+    metrics:[{label:'Peak circles',value:'20+'},{label:'Members',value:'1,000+'},{label:'Status',value:'Independent'}],
+    timeline:[{year:2013,event:'First circle'},{year:2015,event:'20+ circles'},{year:2017,event:'€25K for journalism'},{year:2019,event:'Model adopted'}],
+    stories:[{title:'"What if you decided?"',text:'€25,000 raised for journalism before dinner ended.'},{title:'200 in Covasna',text:'County of 200,000 — a circle mobilised 200 people. Model proven everywhere.'}]}
+},
+{id:'conference',name:'National Fundraising Conference',shortName:'Conference',category:'sector',start:2004,end:2025,status:'active',gapYear:2020,
+  metricsKey:{
+    peopleReached:[{year:2004,value:30},{year:2008,value:80},{year:2013,value:120},{year:2017,value:160},{year:2019,value:200},{year:2021,value:100},{year:2024,value:225},{year:2025,value:225}],
+    resourcesRON:[{year:2004,value:5e4},{year:2010,value:5e5},{year:2015,value:8e5},{year:2024,value:1.5e6},{year:2025,value:1.5e6}],
+    orgsInvolved:[{year:2004,value:5},{year:2008,value:30},{year:2013,value:65},{year:2019,value:90},{year:2023,value:102},{year:2025,value:100}]
+  },
+  milestones:[{year:2013,title:'Summit IBin',text:'10th ed. — "Summit Industriei Binelui"'},{year:2019,title:'Largest ed.',text:'Largest edition before 2024'},{year:2024,title:'20th edition',text:'225 participants — 20 years'}],
+  popup:{overview:"Romania's fundraising conference since 2004 (20 editions). Primary annual gathering of nonprofit professionals.",category:'Sector development',status:'Active',years:'2004–present',
+    metrics:[{label:'Editions',value:'20'},{label:'Peak',value:'225'},{label:'Orgs',value:'102'}],
+    timeline:[{year:2004,event:'First conference'},{year:2013,event:'Summit Industriei Binelui'},{year:2020,event:'Not held (COVID)'},{year:2024,event:'20th edition — 225'}],
+    stories:[{title:'"Schimbă-ți papucii"',text:'Tony Meyers at 40: "Change your shoes." A meme for career reinvention in the sector.'},{title:'Naming the industry',text:'2013: civil society publicly names itself as an economic sector.'},{title:'225 in a room',text:'2024: 225. 2004: 30. The number is the sector\'s growth.'}]}
+},
+{id:'gala',name:'Gala Oameni pentru Oameni',shortName:'Gala\nOPO',category:'sector',start:2003,end:2025,status:'active',
+  metricsKey:{
+    peopleReached:[{year:2003,value:20},{year:2008,value:80},{year:2012,value:160},{year:2015,value:300},{year:2017,value:350},{year:2019,value:580},{year:2022,value:350},{year:2025,value:350}],
+    resourcesRON:[{year:2003,value:1e6},{year:2009,value:10e6},{year:2011,value:15e6},{year:2017,value:25e6},{year:2019,value:30e6},{year:2025,value:20e6}],
+    orgsInvolved:[{year:2003,value:5},{year:2008,value:30},{year:2012,value:50},{year:2017,value:100},{year:2019,value:150},{year:2025,value:130}]
+  },
+  milestones:[{year:2012,title:'10th ed.',text:'100+ nominations — sector institution'},{year:2017,title:'307 nom.',text:'Record year; civic activism emerges'},{year:2019,title:'580 peak',text:'All-time peak nominations'}],
+  popup:{overview:"Romania's celebration of civic generosity since 2003. Peak: 580 nominations in 2019.",category:'Sector development',status:'Active',years:'2003–present',
+    metrics:[{label:'Peak',value:'580'},{label:'Editions',value:'21+'},{label:'Categories',value:'4'}],
+    timeline:[{year:2003,event:'First Gala'},{year:2012,event:'10th — 100+'},{year:2017,event:'307 — record'},{year:2019,event:'580 — peak'}],
+    stories:[{title:'Andreea and #rezist',text:'"I wasn\'t doing anything extraordinary. I was just showing up."'},{title:'580 nominations',text:'A map of active Romanian generosity in a single year.'}]}
+},
+{id:'school',name:'Fundraising School',shortName:'Fundraising\nSchool',category:'sector',start:2013,end:2025,status:'active',
+  metricsKey:{
+    peopleReached:[{year:2013,value:10},{year:2016,value:22},{year:2018,value:30},{year:2021,value:80},{year:2024,value:150},{year:2025,value:150}],
+    resourcesRON:[{year:2013,value:1e4},{year:2018,value:5e4},{year:2021,value:1e5},{year:2024,value:5e5},{year:2025,value:5e5}],
+    orgsInvolved:[{year:2013,value:5},{year:2018,value:25},{year:2021,value:53},{year:2023,value:100},{year:2025,value:150}]
+  },
+  milestones:[{year:2021,title:'53 orgs',text:'53 organisations trained; 21 grants'},{year:2024,title:'150+ total',text:'150+ organisations cumulatively'}],
+  popup:{overview:"Cohort-based fundraising training. Most NGO leaders never asked a citizen for a donation. The School gives them skills — and courage.",category:'Sector development',status:'Active',years:'2013–present',
+    metrics:[{label:'Orgs trained',value:'150+'},{label:'Grants',value:'21'},{label:'Cohorts/yr',value:'2'}],
+    timeline:[{year:2013,event:'First School'},{year:2021,event:'53 orgs; 21 grants'},{year:2024,event:'150+ cumulative'}],
+    stories:[{title:'"The only one who didn\'t know"',text:'"I thought I was the only one who didn\'t know anything." — Florentina.'},{title:'Seba\'s after',text:'"After 3 years, officially, I do only fundraising."'},{title:'Ioana\'s letter',text:'"By far the best course ever for NGOs."'}]}
+},
+{id:'tax',name:'Tax Redirection (3.5%)',shortName:'Tax\nRedirection',category:'advocacy',start:2005,end:2025,status:'active',
+  metricsKey:{
+    peopleReached:[{year:2005,value:5e4},{year:2010,value:4.5e5},{year:2015,value:8e5},{year:2020,value:9.5e5},{year:2025,value:1e6}],
+    resourcesRON:[{year:2005,value:10e6},{year:2010,value:100e6},{year:2015,value:250e6},{year:2020,value:380e6},{year:2024,value:480.7e6},{year:2025,value:480.7e6}],
+    orgsInvolved:[{year:2005,value:100},{year:2010,value:5e3},{year:2015,value:15e3},{year:2023,value:5e4},{year:2025,value:6e4}]
+  },
+  milestones:[{year:2005,title:'1% campaign',text:'First fiscal advocacy effort'},{year:2023,title:'1400 NGOs',text:'Open letter — largest mobilisation'},{year:2024,title:'10K signs',text:'10,000 signatures — "imensă"'}],
+  popup:{overview:"3.5% mechanism: taxpayers direct income tax to a nonprofit. 1 in 3 workers uses it; 70% have used it once.",category:'Advocacy / Fiscal',status:'Active',years:'2005–present',
+    metrics:[{label:'Regular users',value:'1 in 3'},{label:'Lifetime',value:'~70%'},{label:'Sector income',value:'480.7M RON'}],
+    timeline:[{year:2005,event:'1% provision'},{year:2023,event:'3.5%; 1,400 NGO letter'},{year:2024,event:'10K petition'}],
+    stories:[{title:'1,400 organisations, one letter',text:'The sector learned to defend its own infrastructure.'},{title:'10,000 signatures',text:'Dana Pîrțoc: "imensă" — for the person, not the number.'},{title:'The mechanism that became the sector',text:'20 years: from unknown to 70% lifetime usage. 1.54% of GDP.'}]}
+},
+{id:'emergency',name:'Emergency Funds',shortName:'Emergency\nFunds',category:'emergency',start:2020,end:2022,status:'concluded',
+  metricsKey:{
+    peopleReached:[{year:2020,value:5e3},{year:2021,value:1e4},{year:2022,value:21e3}],
+    resourcesRON:[{year:2020,value:5.7e6},{year:2021,value:1e6},{year:2022,value:2.26e6}],
+    orgsInvolved:[{year:2020,value:50},{year:2021,value:20},{year:2022,value:100}]
+  },
+  milestones:[{year:2020,title:'COVID €1.2M',text:'€1.2M raised in weeks for PPE'},{year:2022,title:'Ukraine 21K',text:'21,000 refugees reached'}],
+  popup:{overview:"COVID (€1.2M in weeks) and Ukraine (2.26M lei, 21,000 refugees). ARC's infrastructure pivoted to crisis in days.",category:'Emergency response',status:'Concluded',years:'2020–2022',
+    metrics:[{label:'COVID',value:'€1.2M'},{label:'Ukraine',value:'2.26M lei'},{label:'Refugees',value:'21,000'}],
+    timeline:[{year:2020,event:'COVID — €1.2M in weeks'},{year:2022,event:'Ukraine — 21K refugees'}],
+    stories:[{title:'"Nu mai au măști deloc"',text:'Nurse at 2am. Fund live in 72 hours. €1.2M in weeks.'},{title:'Sasha Diedok, 14',text:'"We sat in the basement for three weeks." — 21,000 reached.'},{title:'A mother at Vama Siret',text:'Two children, no destination. ARC-funded shelter. Money arrived before the crisis had a name.'}]}
+},
+{id:'youthbank',name:'YouthBank',shortName:'YouthBank',category:'corporate',start:2006,end:2014,status:'independent',
+  metricsKey:{
+    peopleReached:[{year:2006,value:30},{year:2008,value:100},{year:2009,value:300},{year:2011,value:380},{year:2014,value:400}],
+    resourcesRON:[{year:2006,value:5e3},{year:2009,value:3e4},{year:2014,value:15e3}],
+    orgsInvolved:[{year:2006,value:1},{year:2009,value:10},{year:2012,value:18},{year:2014,value:15}]
+  },
+  milestones:[{year:2009,title:'National',text:'Expansion to multiple cities'},{year:2014,title:'Independent',text:'Becomes Fundația pt Implicarea Tinerilor'}],
+  popup:{overview:"Real grantmaking for teenagers. Piloted 2006, national 2009, independent 2014. The plan was always independence.",category:'Corporate / Youth',status:'Independent',years:'2006–2014',
+    metrics:[{label:'Cities',value:'6+'},{label:'National',value:'2009'},{label:'Independent',value:'2014'}],
+    timeline:[{year:2006,event:'Pilot in Cluj'},{year:2009,event:'National expansion'},{year:2014,event:'Independent foundation'}],
+    stories:[{title:'The vote',text:'First consequential decision affecting someone outside their circle.'},{title:'The long bet',text:'YouthBankers of 2006 are in their mid-30s. Some run NGOs.'},{title:'Independence as success',text:'Eight years, then it didn\'t need ARC. That was the plan.'}]}
+},
+{id:'payroll',name:'Payroll Giving & LBG',shortName:'Payroll\nGiving',category:'corporate',start:2006,end:2014,status:'evolved',
+  metricsKey:{
+    peopleReached:[{year:2006,value:500},{year:2007,value:1200},{year:2009,value:2500},{year:2012,value:4e3},{year:2014,value:5e3}],
+    resourcesRON:[{year:2006,value:5e5},{year:2007,value:3e6},{year:2008,value:8e6},{year:2011,value:14e6},{year:2014,value:20e6}],
+    orgsInvolved:[{year:2006,value:1},{year:2008,value:5},{year:2011,value:10},{year:2014,value:10}]
+  },
+  milestones:[{year:2007,title:'BRD 1200',text:'1,200 employee-donors in year one'},{year:2008,title:'LBG Romania',text:'First standardised CSR measurement'},{year:2014,title:'5K donors',text:'BRD reaches 5,000 — opt-out logic proven'}],
+  popup:{overview:"First payroll giving (Coca-Cola 2006, BRD 2007). 5,000 donors by 2014. LBG: first CSR measurement in Romania.",category:'Corporate / Youth',status:'Evolved',years:'2006–present',
+    metrics:[{label:'Peak donors',value:'5,000'},{label:'Year-one',value:'1,200'},{label:'LBG',value:'14M RON'}],
+    timeline:[{year:2006,event:'Coca-Cola pilot'},{year:2007,event:'BRD — 1,200 year one'},{year:2008,event:'LBG introduced'},{year:2014,event:'5,000 donors'}],
+    stories:[{title:'Bigger than most NGOs',text:'1,200 in year one — opt-out, not opt-in.'},{title:'Language companies didn\'t have',text:'LBG: input, output, impact. Reporting made credible.'},{title:'From cheque to strategy',text:'SROI analysis: from "we wrote a cheque" to measuring social return.'}]}
+}
+];
+
+// ═══════════════════════════════════════
+// LAYOUT CONSTANTS
+// ═══════════════════════════════════════
+const CENTRE_R=50, CAT_RI=58, CAT_RO=90, YEAR_RI=105, YEAR_RO=400;
+const CAT_GAP=0.09, AVAIL=2*Math.PI-6*CAT_GAP;
+const CAT_ORDER=[
+  {id:'donation',projects:['sms','dd']},
+  {id:'community',projects:['cfs','circles']},
+  {id:'sector',projects:['conference','gala','school']},
+  {id:'advocacy',projects:['tax']},
+  {id:'emergency',projects:['emergency']},
+  {id:'corporate',projects:['youthbank','payroll']}
+];
+
+function yearR(y){return YEAR_RI+((y-2001)/24)*(YEAR_RO-YEAR_RI)}
+
+// ═══════════════════════════════════════
+// CUMULATIVE + ANGULAR LAYOUT
+// ═══════════════════════════════════════
+function cumVal(p,metric){
+  const kp=p.metricsKey[metric];
+  if(!kp||!kp.length)return 1;
+  return interp(kp,p.start,p.end).reduce((s,d)=>s+d.value,0);
+}
+
+let activeMetric='peopleReached';
+function computeLayout(metric){
+  const cv={};
+  PROJECTS.forEach(p=>{cv[p.id]=Math.log10(Math.max(cumVal(p,metric),10))});
+  const tot=Object.values(cv).reduce((a,b)=>a+b,0);
+  let cur=0;
+  CAT_ORDER.forEach(g=>{
+    g.startAngle=cur;
+    g.projects.forEach(pid=>{
+      const p=PROJECTS.find(x=>x.id===pid);
+      const ang=(cv[pid]/tot)*AVAIL;
+      p._sa=cur;p._ea=cur+ang;p._mid=cur+ang/2;
+      cur+=ang;
+    });
+    g.endAngle=cur;g.midAngle=(g.startAngle+g.endAngle)/2;
+    cur+=CAT_GAP;
+  });
+}
+computeLayout(activeMetric);
+
+// ═══════════════════════════════════════
+// SVG SETUP
+// ═══════════════════════════════════════
+const ctr=document.getElementById('chart-container');
+const W=ctr.clientWidth, H=ctr.clientHeight;
+const cx=W/2, cy=H/2;
+const svg=d3.select('#sunburst-svg').attr('width',W).attr('height',H);
+const chartG=svg.append('g').attr('transform',`translate(${cx},${cy})`);
+
+// ═══════════════════════════════════════
+// YEAR GUIDE CIRCLES
+// ═══════════════════════════════════════
+const guidesG=chartG.append('g');
+for(let y=2001;y<=2025;y++){
+  const r=yearR(y);
+  const major=[2001,2005,2010,2015,2020,2025].includes(y);
+  guidesG.append('circle').attr('r',r)
+    .attr('fill','none')
+    .attr('stroke',major?'#D0D0CE':'#EEEEEC')
+    .attr('stroke-width',major?.6:.3)
+    .attr('stroke-dasharray',major?null:'2,3');
+  if(major){
+    const la=-.35; // label angle (roughly 10 o'clock)
+    guidesG.append('text')
+      .attr('x',(r+6)*Math.sin(la)).attr('y',-(r+6)*Math.cos(la))
+      .attr('font-family','Inter,sans-serif').attr('font-size',major?8:7)
+      .attr('font-weight',y===2001||y===2025?600:400)
+      .attr('fill','#AAA').attr('text-anchor','middle')
+      .text(y);
+  }
+}
+
+// ═══════════════════════════════════════
+// CATEGORY RING (innermost after centre)
+// ═══════════════════════════════════════
+const catG=chartG.append('g');
+const catArc=d3.arc().innerRadius(CAT_RI).outerRadius(CAT_RO);
+
+function renderCatRing(){
+  catG.selectAll('*').remove();
+  CAT_ORDER.forEach(g=>{
+    const c=CATS[g.id];
+    catG.append('path')
+      .attr('d',catArc({startAngle:g.startAngle,endAngle:g.endAngle}))
+      .attr('fill',c.color).attr('fill-opacity',.15)
+      .attr('stroke',c.color).attr('stroke-width',.5).attr('stroke-opacity',.25);
+    const ma=g.midAngle,lr=(CAT_RI+CAT_RO)/2;
+    const lx=lr*Math.sin(ma),ly=-lr*Math.cos(ma);
+    let rot=ma*180/Math.PI;if(ma>Math.PI)rot+=180;
+    catG.append('text').attr('x',lx).attr('y',ly)
+      .attr('text-anchor','middle').attr('dominant-baseline','central')
+      .attr('transform',`rotate(${rot},${lx},${ly})`)
+      .attr('font-family','Inter,sans-serif').attr('font-size',7)
+      .attr('font-weight',600).attr('letter-spacing','.05em')
+      .attr('fill',c.color).attr('fill-opacity',.65)
+      .text(c.name.toUpperCase());
+  });
+}
+renderCatRing();
+
+// ═══════════════════════════════════════
+// PROJECT ARCS (radial timeline)
+// ═══════════════════════════════════════
+const arcsG=chartG.append('g');
+const dotsG=chartG.append('g');
+let activeCategory=null, activeOnly=false;
+
+function renderArcs(){
+  arcsG.selectAll('*').remove();
+  dotsG.selectAll('*').remove();
+
+  PROJECTS.forEach(p=>{
+    const cat=CATS[p.category];
+    const ya=p.end-p.start;
+    const opacity=.45+(ya/24)*.45;
+    const isDashed=p.status==='evolved'||p.status==='independent';
+
+    // Conference gap: two arcs
+    const segments=p.gapYear?
+      [{s:p.start,e:p.gapYear-1},{s:p.gapYear+1,e:p.end}]:
+      [{s:p.start,e:p.end}];
+
+    const g=arcsG.append('g').attr('class','arc-g')
+      .attr('data-id',p.id).attr('data-cat',p.category).style('cursor','pointer');
+
+    segments.forEach(seg=>{
+      const arcGen=d3.arc().innerRadius(yearR(seg.s)).outerRadius(yearR(seg.e));
+      g.append('path').attr('class','arc-path')
+        .attr('d',arcGen({startAngle:p._sa,endAngle:p._ea}))
+        .attr('fill',cat.color).attr('fill-opacity',opacity)
+        .attr('stroke',cat.color).attr('stroke-width',isDashed?1.5:1.5)
+        .attr('stroke-opacity',.5)
+        .attr('stroke-dasharray',isDashed?'5,3':null);
+    });
+
+    // Project label (at outer edge)
+    const labelR=yearR(p.end)-12;
+    const la=p._mid;
+    const lx=labelR*Math.sin(la),ly=-labelR*Math.cos(la);
+    let rot=la*180/Math.PI;if(la>Math.PI)rot+=180;
+    p.shortName.split('\n').forEach((line,li)=>{
+      const off=(li-(p.shortName.split('\n').length-1)/2)*11;
+      g.append('text').attr('class','arc-label')
+        .attr('x',lx).attr('y',ly+off)
+        .attr('text-anchor','middle').attr('dominant-baseline','central')
+        .attr('transform',`rotate(${rot},${lx},${ly})`)
+        .attr('font-family','Inter,sans-serif').attr('font-size',9)
+        .attr('font-weight',600).attr('fill','#fff').attr('fill-opacity',.9)
+        .attr('pointer-events','none').text(line);
+    });
+
+    // Hit area
+    const maxR=yearR(p.end), minR=yearR(p.start);
+    g.append('path').attr('class','hit')
+      .attr('d',d3.arc().innerRadius(minR).outerRadius(maxR)({startAngle:p._sa,endAngle:p._ea}))
+      .attr('fill','transparent')
+      .on('mouseenter',ev=>handleHover(p,ev,true))
+      .on('mousemove',ev=>moveTooltip(ev))
+      .on('mouseleave',()=>handleHover(p,null,false))
+      .on('click',()=>showPopup(p));
+
+    // Milestone dots
+    p.milestones.forEach(m=>{
+      if(m.year<p.start||m.year>p.end)return;
+      const dr=yearR(m.year);
+      const dx=dr*Math.sin(p._mid),dy=-dr*Math.cos(p._mid);
+      dotsG.append('circle').attr('class',`dot dot-${p.id}`)
+        .attr('cx',dx).attr('cy',dy).attr('r',3)
+        .attr('fill',cat.color).attr('stroke','#fff').attr('stroke-width',1.2)
+        .attr('pointer-events','none');
+      // Faded label
+      const lr2=dr+10;
+      const lx2=lr2*Math.sin(p._mid),ly2=-lr2*Math.cos(p._mid);
+      let r2=p._mid*180/Math.PI;if(p._mid>Math.PI)r2+=180;
+      dotsG.append('text').attr('class',`dot-label dot-label-${p.id}`)
+        .attr('x',lx2).attr('y',ly2)
+        .attr('text-anchor','middle').attr('dominant-baseline','central')
+        .attr('transform',`rotate(${r2},${lx2},${ly2})`)
+        .attr('font-family','Inter,sans-serif').attr('font-size',7)
+        .attr('font-weight',500).attr('fill',cat.color).attr('opacity',.3)
+        .attr('pointer-events','none')
+        .text(m.title);
+    });
+  });
+}
+renderArcs();
+
+// ═══════════════════════════════════════
+// CENTRE TEXT
+// ═══════════════════════════════════════
+const centreG=chartG.append('g');
+centreG.append('text').attr('y',-18).attr('text-anchor','middle')
+  .attr('font-family','Inter,sans-serif').attr('font-size',20).attr('font-weight',700)
+  .attr('fill','#1A1A1A').attr('letter-spacing','.08em').text('ARC');
+centreG.append('text').attr('y',-2).attr('text-anchor','middle')
+  .attr('font-family','Inter,sans-serif').attr('font-size',9).attr('font-weight',400)
+  .attr('fill','#888').attr('letter-spacing','.1em').text('25 DE ANI');
+['45M+ donations','€123M+ raised','557K donors'].forEach((m,i)=>{
+  centreG.append('text').attr('y',14+i*12).attr('text-anchor','middle')
+    .attr('font-family','Inter,sans-serif').attr('font-size',8).attr('font-weight',600)
+    .attr('fill','#777').text(m);
+});
+
+// ═══════════════════════════════════════
+// HOVER
+// ═══════════════════════════════════════
+const tooltip=document.getElementById('tooltip');
+function handleHover(project,ev,enter){
+  if(enter){
+    const cat=CATS[project.category];
+    arcsG.selectAll('.arc-g').each(function(){
+      const el=d3.select(this),id=el.attr('data-id');
+      if(id===project.id){
+        el.selectAll('.arc-path').attr('fill-opacity',1).attr('transform','scale(1.02)');
+      }else if(el.attr('data-cat')!==project.category){
+        el.selectAll('.arc-path').transition().duration(150).attr('fill-opacity',.12);
+        el.selectAll('.arc-label').transition().duration(150).attr('fill-opacity',.15);
+      }
+    });
+    d3.selectAll(`.dot-label-${project.id}`).transition().duration(150).attr('opacity',1).attr('font-size',8);
+    const pd=project.popup;
+    tooltip.innerHTML=`<div class="tt-name" style="color:${cat.color}">${project.name}</div>
+      <div class="tt-cat" style="color:${cat.color}">${pd.category} · ${pd.status}</div>
+      <div class="tt-metric"><strong>${pd.metrics[0].value}</strong> ${pd.metrics[0].label}</div>
+      <div class="tt-metric"><strong>${pd.metrics[1].value}</strong> ${pd.metrics[1].label}</div>`;
+    tooltip.classList.add('visible');
+    moveTooltip(ev);
+  }else{
+    arcsG.selectAll('.arc-g').each(function(){
+      const el=d3.select(this),id=el.attr('data-id');
+      const pr=PROJECTS.find(x=>x.id===id);
+      const ya=pr.end-pr.start;
+      let op=.45+(ya/24)*.45;
+      if(activeCategory&&el.attr('data-cat')!==activeCategory)op=.06;
+      if(activeOnly&&pr.status!=='active')op=Math.min(op,.2);
+      el.selectAll('.arc-path').transition().duration(200).attr('fill-opacity',op).attr('transform','scale(1)');
+      el.selectAll('.arc-label').transition().duration(200).attr('fill-opacity',
+        (activeCategory&&el.attr('data-cat')!==activeCategory)?.1:.9);
+    });
+    d3.selectAll('.dot-label').transition().duration(200).attr('opacity',.3).attr('font-size',7);
+    tooltip.classList.remove('visible');
+  }
+}
+function moveTooltip(ev){
+  let x=ev.clientX+14,y=ev.clientY-10;
+  if(x+250>window.innerWidth)x=ev.clientX-260;
+  if(y+120>window.innerHeight)y=ev.clientY-130;
+  tooltip.style.left=x+'px';tooltip.style.top=y+'px';
+}
+
+// ═══════════════════════════════════════
+// METRIC SWITCH
+// ═══════════════════════════════════════
+document.querySelectorAll('[data-metric]').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('[data-metric]').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    activeMetric=this.dataset.metric;
+    computeLayout(activeMetric);
+    // Animate arcs to new positions
+    PROJECTS.forEach(p=>{
+      const g=arcsG.select(`.arc-g[data-id="${p.id}"]`);
+      const segments=p.gapYear?[{s:p.start,e:p.gapYear-1},{s:p.gapYear+1,e:p.end}]:[{s:p.start,e:p.end}];
+      g.selectAll('.arc-path').each(function(d,i){
+        if(!segments[i])return;
+        const seg=segments[i];
+        const arcGen=d3.arc().innerRadius(yearR(seg.s)).outerRadius(yearR(seg.e));
+        d3.select(this).transition().duration(600).ease(d3.easeCubicInOut)
+          .attr('d',arcGen({startAngle:p._sa,endAngle:p._ea}));
+      });
+      // Update hit area
+      g.select('.hit').transition().duration(600).ease(d3.easeCubicInOut)
+        .attr('d',d3.arc().innerRadius(yearR(p.start)).outerRadius(yearR(p.end))({startAngle:p._sa,endAngle:p._ea}));
+      // Update labels
+      const labelR=yearR(p.end)-12;
+      const lx=labelR*Math.sin(p._mid),ly=-labelR*Math.cos(p._mid);
+      let rot=p._mid*180/Math.PI;if(p._mid>Math.PI)rot+=180;
+      g.selectAll('.arc-label').each(function(d,li){
+        const lines=p.shortName.split('\n');
+        const off=(li-(lines.length-1)/2)*11;
+        d3.select(this).transition().duration(600).ease(d3.easeCubicInOut)
+          .attr('x',lx).attr('y',ly+off)
+          .attr('transform',`rotate(${rot},${lx},${ly})`);
+      });
+      // Update dots
+      p.milestones.forEach((m,mi)=>{
+        const dr=yearR(m.year);
+        const dx=dr*Math.sin(p._mid),dy=-dr*Math.cos(p._mid);
+        dotsG.selectAll(`.dot-${p.id}`).filter((d,i)=>i===mi)
+          .transition().duration(600).attr('cx',dx).attr('cy',dy);
+        const lr2=dr+10;
+        const lx2=lr2*Math.sin(p._mid),ly2=-lr2*Math.cos(p._mid);
+        let r2=p._mid*180/Math.PI;if(p._mid>Math.PI)r2+=180;
+        dotsG.selectAll(`.dot-label-${p.id}`).filter((d,i)=>i===mi)
+          .transition().duration(600)
+          .attr('x',lx2).attr('y',ly2)
+          .attr('transform',`rotate(${r2},${lx2},${ly2})`);
+      });
+    });
+    renderCatRing();
+  });
+});
+
+// ═══════════════════════════════════════
+// CATEGORY FILTER + ACTIVE ONLY
+// ═══════════════════════════════════════
+function applyFilters(){
+  arcsG.selectAll('.arc-g').each(function(){
+    const el=d3.select(this),cat=el.attr('data-cat'),id=el.attr('data-id');
+    const pr=PROJECTS.find(x=>x.id===id);
+    const ya=pr.end-pr.start;
+    let op=.45+(ya/24)*.45,lop=.9;
+    if(activeCategory&&cat!==activeCategory){op=.06;lop=.1}
+    if(activeOnly&&pr.status!=='active'){op=Math.min(op,.2);lop=Math.min(lop,.3)}
+    el.selectAll('.arc-path').transition().duration(300).attr('fill-opacity',op);
+    el.selectAll('.arc-label').transition().duration(300).attr('fill-opacity',lop);
+  });
+  dotsG.selectAll('.dot,.dot-label').each(function(){
+    // simple: hide all dots for filtered-out categories
+  });
+}
+
+document.querySelectorAll('[data-cat]').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('[data-cat]').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    activeCategory=this.dataset.cat==='all'?null:this.dataset.cat;
+    applyFilters();
+  });
+});
+document.getElementById('active-only-check').addEventListener('change',function(){
+  activeOnly=this.checked;applyFilters();
+});
+
+// ═══════════════════════════════════════
+// POPUP — bottom sheet with area charts
+// ═══════════════════════════════════════
+function showPopup(project){
+  const pd=project.popup, cat=CATS[project.category], overlay=document.getElementById('popup-overlay');
+  document.getElementById('popup-name').textContent=project.name;
+  document.getElementById('popup-name').style.color=cat.color;
+  document.getElementById('popup-meta').innerHTML=`
+    <span class="popup-tag" style="background:${cat.color}18;color:${cat.color};border:1px solid ${cat.color}30">${pd.category}</span>
+    <span class="popup-tag popup-status">${pd.status}</span>
+    <span class="popup-years">${pd.years}</span>`;
+  document.getElementById('popup-overview').textContent=pd.overview;
+
+  // Area charts
+  const chartsEl=document.getElementById('popup-charts');
+  chartsEl.innerHTML='';
+  const metricDefs=[
+    {key:'peopleReached',label:'People reached'},
+    {key:'resourcesRON',label:'Resources mobilised (RON)'},
+    {key:'orgsInvolved',label:'Organisations involved'}
+  ];
+  metricDefs.forEach(md=>{
+    const kp=project.metricsKey[md.key];
+    if(!kp||!kp.length)return;
+    const data=interp(kp,project.start,project.end);
+    const peak=d3.max(data,d=>d.value)||1;
+    const peakStr=peak>=1e6?(peak/1e6).toFixed(1)+'M':peak>=1e3?Math.round(peak/1e3)+'K':Math.round(peak);
+    const box=document.createElement('div');box.className='chart-box';
+    box.innerHTML=`<div class="chart-title">${md.label}</div><div class="chart-val" style="color:${cat.color}">${peakStr} <span style="font-size:9px;color:#999">peak</span></div>`;
+    const svgEl=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svgEl.setAttribute('class','chart-svg');svgEl.setAttribute('viewBox','0 0 200 70');svgEl.setAttribute('preserveAspectRatio','none');
+    const xS=d3.scaleLinear().domain([project.start,project.end]).range([0,200]);
+    const yS=d3.scaleLinear().domain([0,peak*1.1]).range([68,2]);
+    const area=d3.area().x(d=>xS(d.year)).y0(68).y1(d=>yS(d.value)).curve(d3.curveMonotoneX);
+    const line=d3.line().x(d=>xS(d.year)).y(d=>yS(d.value)).curve(d3.curveMonotoneX);
+    const aPath=document.createElementNS('http://www.w3.org/2000/svg','path');
+    aPath.setAttribute('d',area(data));aPath.setAttribute('fill',cat.color);aPath.setAttribute('fill-opacity','.2');
+    const lPath=document.createElementNS('http://www.w3.org/2000/svg','path');
+    lPath.setAttribute('d',line(data));lPath.setAttribute('fill','none');lPath.setAttribute('stroke',cat.color);lPath.setAttribute('stroke-width','1.5');
+    svgEl.appendChild(aPath);svgEl.appendChild(lPath);
+    box.appendChild(svgEl);chartsEl.appendChild(box);
+  });
+
+  // KPIs
+  document.getElementById('popup-kpis').innerHTML=pd.metrics.map(m=>
+    `<div class="kpi-card"><div class="kpi-val" style="color:${cat.color}">${m.value}</div><div class="kpi-label">${m.label}</div></div>`).join('');
+
+  // Timeline
+  document.getElementById('popup-timeline').innerHTML=pd.timeline.map(t=>
+    `<div class="tl-row"><span class="tl-year" style="color:${cat.color}">${t.year}</span><span class="tl-event">${t.event}</span></div>`).join('');
+
+  // Stories (fully expanded)
+  document.getElementById('popup-stories').innerHTML=pd.stories.map(s=>
+    `<div class="story-block" style="border-color:${cat.color}60">
+      <h5 style="color:${cat.color}">${s.title}</h5><p>${s.text}</p></div>`).join('');
+
+  overlay.classList.remove('hidden');
+  requestAnimationFrame(()=>overlay.classList.add('visible'));
+}
+
+function hidePopup(){
+  const o=document.getElementById('popup-overlay');
+  o.classList.remove('visible');
+  setTimeout(()=>o.classList.add('hidden'),400);
+}
+document.getElementById('popup-close').addEventListener('click',hidePopup);
+document.getElementById('popup-overlay').addEventListener('click',function(e){if(e.target===this)hidePopup()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePopup()});
+
+// ═══════════════════════════════════════
+// ENTRANCE ANIMATION
+// ═══════════════════════════════════════
+arcsG.selectAll('.arc-path').each(function(d,i){
+  const el=d3.select(this), finalD=el.attr('d');
+  const p=PROJECTS[Math.floor(i/ (PROJECTS.some(x=>x.gapYear)?1.1:1))]; // approximate
+  el.attr('opacity',0).transition().duration(700).delay(i*50).ease(d3.easeCubicOut)
+    .attr('opacity',1);
+});
+
+dotsG.selectAll('circle')
+  .attr('r',0).transition().duration(400).delay((d,i)=>500+i*25).ease(d3.easeBackOut).attr('r',3);
+
+</script>
+</body>
+</html>

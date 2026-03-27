@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARC — 25 de ani | Story Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-arc: #1A1A1A;
+  --color-donation: #D4870A;
+  --color-community: #2D6A4F;
+  --color-sector: #2166AC;
+  --color-advocacy: #762A83;
+  --color-emergency: #C0392B;
+  --color-corporate: #1D7A7A;
+  --bg: #F7F7F5;
+  --card-bg: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --text-secondary: #555;
+  --text-tertiary: #888;
+  --border-light: #E8E8E6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
+  padding: 40px 24px 120px;
+}
+
+.hero-logo {
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  line-height: 1;
+}
+
+.hero-subtitle {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  letter-spacing: 2px;
+}
+
+.hero-slogan {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-style: italic;
+  max-width: 440px;
+  margin: 0 auto 48px;
+  line-height: 1.65;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 56px;
+}
+
+.stat-pill {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 100px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.stat-pill span {
+  color: var(--color-donation);
+  font-weight: 700;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+.scroll-indicator svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--text-tertiary);
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ========== FILTER BAR ========== */
+.filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247, 247, 245, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  transition: box-shadow 0.3s ease;
+}
+
+.filter-bar.scrolled {
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+
+.filter-btn {
+  border: 1px solid var(--border-light);
+  border-radius: 100px;
+  padding: 7px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  border-color: #CCC;
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.filter-btn[data-filter="all"].active { background: var(--text-primary); }
+.filter-btn[data-filter="arc"].active { background: var(--color-arc); }
+.filter-btn[data-filter="donation"].active { background: var(--color-donation); }
+.filter-btn[data-filter="community"].active { background: var(--color-community); }
+.filter-btn[data-filter="sector"].active { background: var(--color-sector); }
+.filter-btn[data-filter="advocacy"].active { background: var(--color-advocacy); }
+.filter-btn[data-filter="emergency"].active { background: var(--color-emergency); }
+.filter-btn[data-filter="corporate"].active { background: var(--color-corporate); }
+
+.card-count {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+/* ========== CARD STREAM ========== */
+.card-stream {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 120px;
+}
+
+/* ========== YEAR MARKER ========== */
+.year-marker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 48px 0 24px;
+  overflow: hidden;
+  transition: opacity 0.4s ease, max-height 0.4s ease, margin 0.4s ease;
+}
+
+.year-marker.first {
+  margin-top: 0;
+}
+
+.year-marker.hidden {
+  opacity: 0;
+  max-height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.year-marker-number {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.year-marker-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+/* ========== CARDS ========== */
+.card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 28px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--border-light);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease,
+              max-height 0.4s ease, padding 0.4s ease,
+              margin 0.4s ease, border-width 0.4s ease;
+  overflow: hidden;
+}
+
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card.card-hidden {
+  opacity: 0 !important;
+  max-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  border-left-width: 0 !important;
+  pointer-events: none;
+}
+
+/* Category border colours */
+.card[data-category="arc"] { border-left-color: var(--color-arc); }
+.card[data-category="donation"] { border-left-color: var(--color-donation); }
+.card[data-category="community"] { border-left-color: var(--color-community); }
+.card[data-category="sector"] { border-left-color: var(--color-sector); }
+.card[data-category="advocacy"] { border-left-color: var(--color-advocacy); }
+.card[data-category="emergency"] { border-left-color: var(--color-emergency); }
+.card[data-category="corporate"] { border-left-color: var(--color-corporate); }
+
+/* Testimonial card styling */
+.card[data-type="story-testimonial"] {
+  font-style: italic;
+}
+
+.card[data-type="story-testimonial"][data-category="arc"] {
+  background: rgba(26, 26, 26, 0.04);
+}
+.card[data-type="story-testimonial"][data-category="donation"] {
+  background: rgba(212, 135, 10, 0.04);
+}
+.card[data-type="story-testimonial"][data-category="community"] {
+  background: rgba(45, 106, 79, 0.04);
+}
+.card[data-type="story-testimonial"][data-category="sector"] {
+  background: rgba(33, 102, 172, 0.04);
+}
+.card[data-type="story-testimonial"][data-category="advocacy"] {
+  background: rgba(118, 42, 131, 0.04);
+}
+.card[data-type="story-testimonial"][data-category="emergency"] {
+  background: rgba(192, 57, 43, 0.04);
+}
+.card[data-type="story-testimonial"][data-category="corporate"] {
+  background: rgba(29, 122, 122, 0.04);
+}
+
+/* Story-impact: slightly larger content */
+.card[data-type="story-impact"] .card-content {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Card header row */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-year {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.5px;
+}
+
+.card-pill {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  color: #FFFFFF;
+}
+
+.card-pill[data-category="arc"] { background: var(--color-arc); }
+.card-pill[data-category="donation"] { background: var(--color-donation); }
+.card-pill[data-category="community"] { background: var(--color-community); }
+.card-pill[data-category="sector"] { background: var(--color-sector); }
+.card-pill[data-category="advocacy"] { background: var(--color-advocacy); }
+.card-pill[data-category="emergency"] { background: var(--color-emergency); }
+.card-pill[data-category="corporate"] { background: var(--color-corporate); }
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.card[data-type="story-testimonial"] .card-title {
+  font-style: normal;
+}
+
+.card-content {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.card[data-type="story-testimonial"] .card-content::before {
+  content: "\201C";
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 0;
+  vertical-align: -8px;
+  margin-right: 2px;
+  opacity: 0.25;
+  font-style: normal;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-project {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  background: rgba(0,0,0,0.04);
+  padding: 3px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+}
+
+.card-type-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  letter-spacing: 0.3px;
+  text-transform: capitalize;
+}
+
+/* ========== BACK TO TOP ========== */
+.back-to-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  color: #FFF;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 90;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.back-to-top.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.back-to-top svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 640px) {
+  .hero-logo { font-size: 48px; letter-spacing: 4px; }
+  .hero-subtitle { font-size: 20px; }
+  .hero-slogan { font-size: 14px; }
+  .stat-pill { font-size: 12px; padding: 10px 16px; }
+  .hero-stats { gap: 8px; }
+  .filter-bar { gap: 6px; padding: 10px 16px; }
+  .filter-btn { font-size: 11px; padding: 6px 12px; }
+  .card-stream { padding: 24px 16px 100px; }
+  .card { padding: 20px; }
+  .card-title { font-size: 15px; }
+  .year-marker { margin: 32px 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-logo">ARC</div>
+  <div class="hero-subtitle">25 de ani</div>
+  <p class="hero-slogan">Speranță pentru fiecare, putere de la toți</p>
+  <div class="hero-stats">
+    <div class="stat-pill"><span>45M+</span> donations</div>
+    <div class="stat-pill"><span>&euro;123M+</span> raised</div>
+    <div class="stat-pill"><span>557K</span> monthly donors</div>
+  </div>
+  <div class="scroll-indicator">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+    Scroll to explore the story
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="filterBar">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="arc">ARC</button>
+  <button class="filter-btn" data-filter="donation">Donation</button>
+  <button class="filter-btn" data-filter="community">Community</button>
+  <button class="filter-btn" data-filter="sector">Sector</button>
+  <button class="filter-btn" data-filter="advocacy">Advocacy</button>
+  <button class="filter-btn" data-filter="emergency">Emergency</button>
+  <button class="filter-btn" data-filter="corporate">Corp./Youth</button>
+  <span class="card-count" id="cardCount">129 of 129 cards</span>
+</div>
+
+<!-- CARD STREAM -->
+<div class="card-stream" id="cardStream"></div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</button>
+
+<script>
+// ============================================================
+// DATA — All 129 cards
+// ============================================================
+const CARDS = [
+  // ---- 2001 ----
+  {
+    year: 2001,
+    title: "ARC Founded",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "Asociatia pentru Relatii Comunitare (Association for Community Relations) founded in Cluj-Napoca. Philanthropy infrastructure work begins. The organisation starts with approximately 1 staff member and a vision to build the foundations for Romanian philanthropy."
+  },
+  // ---- 2002 ----
+  {
+    year: 2002,
+    title: "First National Philanthropy Campaign: \u201CDa Natie Donatie!\u201D",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC launches Romania\u2019s first national philanthropy awareness campaign, \u201CDa Natie Donatie!\u201D (Give, Nation, Give!). Budget: $86,974. The team consists of approximately 2.5 people. This is the first attempt to put philanthropy on the Romanian public agenda."
+  },
+  // ---- 2003 ----
+  {
+    year: 2003,
+    title: "First Gala Oameni pentru Oameni",
+    category: "sector",
+    project: "Gala Oameni pentru Oameni",
+    type: "milestone-project",
+    content: "ARC organises the first Gala Oameni pentru Oameni (People for People Gala) \u2014 the first event of its kind in Romania recognising philanthropy and community involvement. The nominated projects represent 14 million lei in value. The Gala makes philanthropy visible for the first time."
+  },
+  {
+    year: 2003,
+    title: "First Study on Romanian Generosity",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC publishes the first study on Romanian generosity and philanthropic trends, establishing a baseline understanding of how Romanians give and what motivates them."
+  },
+  {
+    year: 2003,
+    title: "First Integrated Fundraising Course in Romania",
+    category: "sector",
+    project: "Fundraising School",
+    type: "milestone-project",
+    content: "ARC launches \u201CCont Curent in Comunitate\u201D (Community Current Account), Romania\u2019s first integrated fundraising course. This marks the beginning of ARC\u2019s commitment to professionalising fundraising in Romania."
+  },
+  // ---- 2004 ----
+  {
+    year: 2004,
+    title: "First National Fundraising Conference",
+    category: "sector",
+    project: "National Fundraising Conference",
+    type: "milestone-project",
+    content: "ARC holds the first National Fundraising Conference (Conferinta Nationala de Fundraising), the only annual gathering in Romania dedicated exclusively to the professional craft of fundraising. Before this, \u201Cfundraising\u201D was not a recognised role in Romanian civil society."
+  },
+  {
+    year: 2004,
+    title: "First National CSR Conference in Romania",
+    category: "corporate",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC co-organises, together with AmCham, the first National CSR Conference in Romania. This event establishes corporate social responsibility as a topic of professional discussion in the Romanian business community. Budget grows to $112,659."
+  },
+  // ---- 2005 ----
+  {
+    year: 2005,
+    title: "Campaign for the 1% Tax Redirection Provision",
+    category: "advocacy",
+    project: "Tax Redirection",
+    type: "milestone-project",
+    content: "ARC launches its campaign to promote the 1% income tax redirection provision, one of its first major public advocacy efforts. This mechanism would eventually become the 3.5% redirection, with 1 in 3 Romanian taxpayers using it regularly and 70% having used it at least once."
+  },
+  {
+    year: 2005,
+    title: "First Meeting Between Organisations and Social Investors",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-project",
+    content: "ARC organises the first meeting between organisations and social investors. In two hours, $97,300 is raised. The event is broadcast by Money Channel. This is the earliest experiment in what would later become the donor circles programme."
+  },
+  {
+    year: 2005,
+    title: "Flood Relief Campaign",
+    category: "emergency",
+    project: "Emergency Funds",
+    type: "milestone-project",
+    content: "ARC raises $180,000 for flood-affected communities in Romania. This early emergency response demonstrates the organisation\u2019s capacity to mobilise resources quickly in crisis situations. ARC budget reaches $260,000."
+  },
+  // ---- 2006 ----
+  {
+    year: 2006,
+    title: "First Payroll Giving Programme in Romania (Coca-Cola)",
+    category: "corporate",
+    project: "Payroll Giving",
+    type: "milestone-project",
+    content: "ARC launches Romania\u2019s first payroll giving programme at Coca-Cola. Employees can authorise a fixed monthly donation from their salary. This is the first experiment in making giving the default rather than the exception in a corporate setting."
+  },
+  {
+    year: 2006,
+    title: "YouthBank Pilot Launched in Cluj",
+    category: "corporate",
+    project: "YouthBank",
+    type: "milestone-project",
+    content: "ARC pilots the YouthBank programme in Cluj, adapting the YouthBank UK model. Teenagers receive real grantmaking authority over a small budget for community projects. The programme is called \u201CCampania Bursa Implicarii Sociale\u201D and is broadcast live on Money Channel."
+  },
+  {
+    year: 2006,
+    title: "Community Foundation Dialogue Begins in Cluj",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "ARC begins community dialogue in Cluj toward establishing Romania\u2019s first community foundations. The question: what do local people want to fund, and what would it take to let them decide? ARC\u2019s budget reaches $392,230."
+  },
+  // ---- 2007 ----
+  {
+    year: 2007,
+    title: "BRD Payroll Giving: 1,200 Donors in Year One",
+    category: "corporate",
+    project: "Payroll Giving",
+    type: "milestone-project",
+    content: "ARC helps BRD Groupe Societe Generale launch \u201CSchimba un destin!\u201D (Change a Destiny), a payroll giving programme that mobilises 1,200 employee-donors in its first year. At the time, 1,200 regular individual donors was more than most Romanian NGOs had in their entire supporter base. ARC budget peaks at $602,948."
+  },
+  {
+    year: 2007,
+    title: "First Community Foundation Registered (Odorheiu Secuiesc)",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "Fundatia Comunitara Odorheiu Secuiesc is registered in December 2007, becoming the first community foundation in Romania. Cluj is registered in January 2008. ARC designed the model, trained the leaders, and provided the seed infrastructure."
+  },
+  // ---- 2008 ----
+  {
+    year: 2008,
+    title: "London Benchmarking Group (LBG) Introduced to Romania",
+    category: "corporate",
+    project: "Payroll Giving & LBG",
+    type: "milestone-project",
+    content: "ARC introduces the London Benchmarking Group (LBG) methodology to Romania, creating the first standardised corporate community investment measurement standard for companies. Before LBG, Romanian companies had no standard way to measure or communicate the value of their community investments. ARC also establishes LBG Romania as a credible collective body."
+  },
+  {
+    year: 2008,
+    title: "First Two Community Foundations Operational",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "With Fundatia Comunitara Cluj registered in January 2008 alongside the December 2007 Odorheiu Secuiesc registration, Romania has its first two operational community foundations. ARC\u2019s budget is $464,810."
+  },
+  // ---- 2009 ----
+  {
+    year: 2009,
+    title: "YouthBank Expands to National Programme",
+    category: "corporate",
+    project: "YouthBank",
+    type: "milestone-project",
+    content: "The YouthBank programme expands from its Cluj pilot to a national programme, \u201Ceducand un numar mai mare de liceeni, viitori filantropi si grant makeri\u201D (educating a growing number of high-school students, future philanthropists and grant-makers). The programme operates in multiple cities."
+  },
+  {
+    year: 2009,
+    title: "Gala Reaches Peak Project Value: 82 Million RON",
+    category: "sector",
+    project: "Gala Oameni pentru Oameni",
+    type: "milestone-project",
+    content: "The Gala Oameni pentru Oameni reaches its highest recorded project value: 82 million lei (approximately 27 million USD) in nominated projects. This was the pre-crisis peak; the following year would see a 10 million euro decline due to the financial crisis."
+  },
+  // ---- 2010 ----
+  {
+    year: 2010,
+    title: "First Swimathon: Peer-to-Peer Fundraising Introduced",
+    category: "community",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC launches the first Swimathon in Bucharest, introducing peer-to-peer fundraising to Romania. Over 300 donors participate. This community fundraising model would later be adopted by community foundations across the country, becoming one of their signature events."
+  },
+  {
+    year: 2010,
+    title: "Community Foundations Grow to Four",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "Two new community foundations are established in Alba and Covasna, bringing the total to 4. Foundations in Cluj and Odorheiu Secuiesc continue to grow. 5,600 donors and contributors participate in CF programmes. 300,000 RON is awarded in grants. Three more CFs are in preparation (Bucharest, Constanta, Iasi)."
+  },
+  {
+    year: 2010,
+    title: "YouthBank Active in Six Cities",
+    category: "corporate",
+    project: "YouthBank",
+    type: "milestone-project",
+    content: "The YouthBank programme operates in six cities: Alba Iulia, Bucharest, Cluj-Napoca, Constanta, Odorheiu Secuiesc, and Timisoara. 380 high-school volunteers are involved. 59 projects are financed with over 122,000 lei. 25,000 direct and indirect beneficiaries."
+  },
+  {
+    year: 2010,
+    title: "National Fundraising Conference Reaches 150 Participants",
+    category: "sector",
+    project: "National Fundraising Conference",
+    type: "milestone-project",
+    content: "The 7th edition of the National Fundraising Conference brings 150 participants \u2014 a record at that time. 19 workshops, over 20 speakers from Romania and the region. Theme: \u201CFundraising in the Digital Age.\u201D"
+  },
+  {
+    year: 2010,
+    title: "Resurse pentru Viabilitate: 7:1 Leverage Ratio",
+    category: "sector",
+    project: "ARC",
+    type: "milestone-project",
+    content: "ARC\u2019s grant programme \u201CResurse pentru Viabilitate\u201D achieves a remarkable leverage ratio: for every 3,000 RON invested, organisations attract 20,000 RON \u2014 a 7:1 return. Four organisations receive financing and test new fundraising methods."
+  },
+  {
+    year: 2010,
+    title: "\u201CPasiunea\u201D \u2014 Fundraising Course Testimonial",
+    category: "sector",
+    project: "Fundraising School",
+    type: "story-testimonial",
+    content: "Va multumesc pentru tot ce am invatat si in mod sigur voi mai invata de la voi. Dincolo de cunostinte si abilitati, mie personal mi-ati transmis ceva mult mai de pret: PASIUNEA.\u201D \u2014 Participant, post-university fundraising course, 2010."
+  },
+  {
+    year: 2010,
+    title: "Ana Popescu on YouthBank",
+    category: "corporate",
+    project: "YouthBank",
+    type: "story-testimonial",
+    content: "Am simtit din primul moment ca YouthBank are incredere in mine \u2014 vede nu doar cine sunt, dar si cine pot deveni cu indrumarea potrivita. YouthBank mizeaza pe talentul si ideile tinerilor; nu ne taie elanul, nu ne da totul pregatit pe tava, ne arata ca nu e vorba de scurtaturi, ne da oportunitatea sa ne maturizam fara a ne pierde identitatea.\u201D \u2014 Ana Popescu, YouthBank Bucharest."
+  },
+  // ---- 2011 ----
+  {
+    year: 2011,
+    title: "ARC 10th Anniversary: \u201CYou\u2019ve Got Some Nerve!\u201D",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC celebrates its 10th anniversary. The editorial recalls a sector leader who once told ARC \u201CAveti tupeu!\u201D (You\u2019ve got some nerve!) \u2014 a badge ARC wears proudly. The organisation has grown from 1 staff member and a $40,000 budget (2002) to 13 employees and ~$600,000. The decade is one of consistent infrastructure-building."
+  },
+  {
+    year: 2011,
+    title: "Direct Debit Donation System Born",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "milestone-project",
+    content: "The direct debit donation system is born, marking the beginning of recurring, bank-based giving in Romania. This mechanism would go on to democratise individual fundraising, allowing donors to make standing monthly contributions from their bank accounts. No full-year operational data yet."
+  },
+  {
+    year: 2011,
+    title: "Community Foundations Reach Six",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "Six community foundations are now operational in Romania. They collectively invest 575,000 lei in grants and scholarships in their communities. The programme budget is approximately $600,000."
+  },
+  {
+    year: 2011,
+    title: "LBG Romania: 14 Million RON Community Investment",
+    category: "corporate",
+    project: "Payroll Giving & LBG",
+    type: "milestone-project",
+    content: "LBG Romania member companies report 14 million lei in community investment \u2014 a figure that exists only because ARC introduced a standardised measurement framework. Member companies include BRD, Lafarge, Orange, and Raiffeisen Bank."
+  },
+  // ---- 2012 ----
+  {
+    year: 2012,
+    title: "picdebine.ro (donatie.ro) Platform Launched",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "ARC launches the picdebine.ro (originally donatie.ro) platform, unifying SMS and direct debit donations. This follows two years of negotiation with 4 telecom operators and 6 banks plus the National Banking Authority. 17 campaigns launch in the first year. ~200,000 donors are on the platform by year-end. \u201CUnde binele capata forta\u201D (Where good gains strength)."
+  },
+  {
+    year: 2012,
+    title: "Direct Debit First Full Year: 432 Donors",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "milestone-project",
+    content: "The direct debit platform completes its first full operational year: 432 donors across 4 organisations, with 12,250 RON raised. Average donation is 17.5 lei. Six banks are partnered. The mechanism that would grow 1,512-fold over 12 years begins modestly."
+  },
+  {
+    year: 2012,
+    title: "Community Foundations Reach Eight; 24% of Romania Covered",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "Eight community foundations are now active in Romania, covering 24% of the country. 200 projects are financed and 80 scholarships awarded, with 750,000 lei in grants. A new foundation is established in Sibiu."
+  },
+  {
+    year: 2012,
+    title: "10th Gala: 37,500 Volunteer Hours Made Visible",
+    category: "sector",
+    project: "Gala Oameni pentru Oameni",
+    type: "milestone-project",
+    content: "The 10th edition of Gala Oameni pentru Oameni introduces volunteer hour counting for the first time. The 80 nominated projects collectively represent 37,500 volunteer hours. 200 participants attend. 42 million lei in project value. Making the invisible legible."
+  },
+  {
+    year: 2012,
+    title: "First Donor Circle in Romania",
+    category: "community",
+    project: "Donor Circles",
+    type: "milestone-project",
+    content: "The first donor circles convene in Romania. 34 business leaders participate in the first meeting of a donor circle. Two community foundations begin working with ARC to develop local donor circles. This model, adapted from The Funding Network (UK), would reach 20+ circles at peak."
+  },
+  {
+    year: 2012,
+    title: "Dana P\u00EEr\u021Boc on Direct Debit: \u201CBa se poate\u201D",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "story-testimonial",
+    content: "Programul de debit direct este un raspuns la o fraza clasica romaneasca: In Romania nu se poate. Ei, uite ca in Romania s-a putut si tot ce a trebuit a fost putina indrazneala.\u201D (The direct debit programme is an answer to a classic Romanian phrase: It can\u2019t be done in Romania. Well, look \u2014 it was done, and all it took was a little courage.) \u2014 Dana P\u00EEr\u021Boc, CEO ARC."
+  },
+  {
+    year: 2012,
+    title: "Bianca Marcoci on YouthBank",
+    category: "corporate",
+    project: "YouthBank",
+    type: "story-testimonial",
+    content: "Experienta in YouthBank, pentru mine, a fost ceea ce m-a definit ca adolescent. A fost calea prin care m-am transformat dintr-o liceana confuza si idealista, cu dorinta si motivatie de a schimba ceva in jurul ei, intr-o tanara care actioneaza, se implica activ si care nu lasa sa treaca nicio saptamana fara sa invete ceva.\u201D \u2014 Bianca Marcoci, YouthBank Cluj."
+  },
+  {
+    year: 2012,
+    title: "US Ambassador Gitenstein on donatie.ro",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "story-testimonial",
+    content: "Sunt foarte mandru de faptul ca Fundatia Romano-Americana sprijina programul Doneaza Simplu. Sprijinind programul fundatia demonstreaza, inca o data, abordarea sa vizionara pentru constructia unei societati civile puternice si a unei Romanii mai bune.\u201D \u2014 His Excellency Mark Gitenstein, US Ambassador to Romania."
+  },
+  // ---- 2013 ----
+  {
+    year: 2013,
+    title: "Year of Confirmation: Seeds Bear Fruit",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "CEO Dana P\u00EEr\u021Boc calls 2013 \u201Cthe year of confirmation\u201D \u2014 after 12 years of planting seeds, the harvest arrived. SMS and direct debit raised 2 million lei from donors who otherwise had no giving tools. Community foundations (12 cities) invested over 1.5 million lei. Journalists began treating philanthropy as a lens for understanding society."
+  },
+  {
+    year: 2013,
+    title: "2 Million Lei Raised via SMS",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "The picdebine.ro platform raises 2 million lei in its first full year of maturity. 230,000 SMS donations are sent across 25 campaigns. 210,000 donors are active. UNICEF pilots recurring SMS donations at 2 EUR/month, producing ~5,000 recurring donors and ~70,000 EUR/year in recurring revenue. Romania becomes one of the first countries in Europe to offer recurring SMS donations."
+  },
+  {
+    year: 2013,
+    title: "Direct Debit: 95% Donor Retention Rate",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "milestone-project",
+    content: "In its second year of operation, the direct debit platform records a 95% donor retention rate \u2014 signalling that this was not a campaign but a donor community. 1,400 donors are active across 6 organisations. Over 1,000 of them (70%+) give to WWF Romania, proving the model can scale. 116,000 RON raised."
+  },
+  {
+    year: 2013,
+    title: "Community Foundations Reach Twelve; 35% of Romania Covered",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "A significant expansion year: 4 new community foundations join the network, bringing the total to 12. 35% of Romania now has access to a community foundation. 1.5 million lei is invested in communities. 320 projects are financed. 180 scholarships are awarded."
+  },
+  {
+    year: 2013,
+    title: "First Donor Circle Self-Organised",
+    category: "community",
+    project: "Donor Circles",
+    type: "milestone-project",
+    content: "The first donor circle self-organises \u2014 donors come together on their own initiative to fund projects collectively. 7 circles are active, with 300 participants and 160,000 RON raised. This is a signal that the participatory giving model has immediate resonance in Romania."
+  },
+  {
+    year: 2013,
+    title: "10th National Fundraising Conference",
+    category: "sector",
+    project: "National Fundraising Conference",
+    type: "milestone-project",
+    content: "The 10th edition of the National Fundraising Conference brings 140 fundraisers together. 16 workshops and 1 masterclass. A decade of building a profession that did not exist in Romania before 2004."
+  },
+  // ---- 2014 ----
+  {
+    year: 2014,
+    title: "EUR 1 Million Cumulative SMS Milestone",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "In May 2014, cumulative donations via SMS cross the 1 million euro mark. 3 million lei is raised in the year. 40 campaigns are active. 490,000 unique donors have used the platform in its first 2.5 years. The platform that started with 17 campaigns has scaled to an essential piece of sector infrastructure."
+  },
+  {
+    year: 2014,
+    title: "Direct Debit: 4,000 New Donors; 5,000 Total",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "milestone-project",
+    content: "The direct debit platform grows to 5,000 total donors, with 4,000 new donors joining in the year. 413,176 RON raised. Average monthly donation rises to 19 RON. 9 organisations are on the platform."
+  },
+  {
+    year: 2014,
+    title: "National Community Foundations Conference",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "ARC hosts the National Community Foundations Conference. 12 foundations are active. 1,850,000 lei is invested in communities. 374 projects financed and 209 scholarships awarded. The foundations network consolidates."
+  },
+  {
+    year: 2014,
+    title: "BRD Payroll Giving Reaches 5,000 Donors",
+    category: "corporate",
+    project: "Payroll Giving",
+    type: "milestone-project",
+    content: "The BRD \u201CSchimba un destin!\u201D payroll giving programme grows to 5,000 employee-donors \u2014 from 1,200 in its first year (2007). One of the largest individual donor bases in Romania at the time, built inside a single corporation through the simple mechanism of opt-out giving."
+  },
+  {
+    year: 2014,
+    title: "YouthBank Becomes Independent Foundation",
+    category: "corporate",
+    project: "YouthBank",
+    type: "milestone-project",
+    content: "YouthBank becomes Fundatia pentru Implicarea Tinerilor (Foundation for Youth Involvement), an independent organisation. After 8 years of ARC incubation (2006\u20132014), the programme has produced its own leadership capable of sustaining it. ARC seeded it, grew it, and let it go. This is what ARC calls infrastructure: something that works independently."
+  },
+  {
+    year: 2014,
+    title: "Donor Circles Expand to 12+ Meetings in 7 Cities",
+    category: "community",
+    project: "Donor Circles",
+    type: "milestone-project",
+    content: "12+ donor circle meetings are held across 7 cities. 787 participants. 530 donors. 315,000 RON raised. Average donation per event: ~150 RON. The model is spreading organically across Romania."
+  },
+  // ---- 2015 ----
+  {
+    year: 2015,
+    title: "Philanthropy on the Public Agenda; 65% of Romanians Donate",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC research shows 65% of Romanians donate. Over 1,000 people have joined donor circles, proactively seeking projects to support. The October Colectiv nightclub tragedy prompts an unprecedented wave of philanthropic response, and ordinary donors \u2014 for the first time \u2014 publicly demand transparency in fund allocation. Philanthropy has moved firmly onto Romania\u2019s public agenda."
+  },
+  {
+    year: 2015,
+    title: "Community Foundations Reach Fifteen; 42% of Romania",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "Three new foundations are established (Galati, Dambovita, Brasov area), bringing the total to 15. 42% of Romania now has access to a community foundation. A record 4,017,940 lei is invested. 690 grants awarded (the peak year). 272 scholarships."
+  },
+  {
+    year: 2015,
+    title: "Donor Circles Reach 20+; 1,000+ Members Nationwide",
+    category: "community",
+    project: "Donor Circles",
+    type: "milestone-project",
+    content: "Donor circles reach their peak with 20+ circles active across Romania and over 1,000 total members. The model that ARC imported from the UK has become a genuine movement of participatory giving."
+  },
+  {
+    year: 2015,
+    title: "First Year with 1 Million+ SMS Donations",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "The picdebine.ro platform crosses 1 million SMS donations in a single year for the first time. 6 recurring campaigns are active. The platform has grown from 230,000 SMS (2013) to over 1 million in just two years."
+  },
+  {
+    year: 2015,
+    title: "Defence of 20% Corporate Sponsorship Incentive",
+    category: "advocacy",
+    project: "Tax Redirection",
+    type: "milestone-project",
+    content: "ARC leads the defence of the \u201C20 la suta\u201D corporate sponsorship fiscal incentive against threatened changes to the Fiscal Code. Broad civil society backing is mobilised. The incentive is preserved. This is the first of several legislative battles ARC will lead over the next decade."
+  },
+  // ---- 2016 ----
+  {
+    year: 2016,
+    title: "ARC\u2019s 15th Anniversary: $13.6 Million Mobilised",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC marks its 15th anniversary. Cumulative resources mobilised through all ARC mechanisms reach $13,641,524 USD. 70,000 monthly donors give 100\u2013250 lei/year. The team demonstrates organisational resilience during CEO Dana P\u00EEr\u021Boc\u2019s maternity leave, with Madalina Marcu leading as Director of Resource Development."
+  },
+  {
+    year: 2016,
+    title: "16 Community Foundations Cover 50% of Romania",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "16 community foundations now cover 50% of Romania \u2014 1 in 2 Romanians is within reach of a community foundation. 5,403,458 lei invested. 570 grants. 317 scholarships. Cumulative 2008\u20132016: 15.18 million lei invested in communities."
+  },
+  {
+    year: 2016,
+    title: "50,000 Recurring SMS Donors",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "The picdebine.ro platform reaches 50,000 recurring SMS donors nationally. Over 1 million EUR is generated from recurring SMS alone. The platform has moved from novelty to infrastructure."
+  },
+  {
+    year: 2016,
+    title: "Direct Debit: 29,000 Donors; 17 Banks",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "milestone-project",
+    content: "Direct debit reaches 29,000 active donors and 2,712,688 RON raised \u2014 3x growth versus 2015. 17 banks now accept direct debit donations, up from the original 4 in 2012, giving full national coverage. 11 organisations benefit."
+  },
+  {
+    year: 2016,
+    title: "Record 170 Nominations at Gala; 152 at Iasi Circle",
+    category: "sector",
+    project: "Gala Oameni pentru Oameni",
+    type: "milestone-project",
+    content: "The Gala receives 170 nominations \u2014 nearly double the previous year. The Iasi donor circle sets a record with 152 participants at a single event. Both numbers signal an explosion of philanthropic visibility and engagement."
+  },
+  // ---- 2017 ----
+  {
+    year: 2017,
+    title: "Daruieste Viata: First Organisation to Raise EUR 1M via SMS",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "Daruieste Viata becomes the first organisation in Romania to raise over 1 million euros through a single SMS campaign. Half of the funding for Romania\u2019s first dedicated paediatric oncology hospital came via text donations. $3.9M USD total raised through SMS platform this year. 160 completed campaigns."
+  },
+  {
+    year: 2017,
+    title: "Fondul Stiintescu: 126 Projects, 15,000 Students",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "Fondul Stiintescu (Science Fund), an education grantmaking programme run through community foundations, finances 126 projects and reaches approximately 15,000 students between 2015 and 2017. A 3,000 lei grant can mean the difference between a science lesson described from a textbook and one conducted in the lab."
+  },
+  {
+    year: 2017,
+    title: "Donor Circle Raises EUR 25,000 for Journalism in One Evening",
+    category: "community",
+    project: "Donor Circles",
+    type: "milestone-project",
+    content: "The TFN Romania donor circle in Iasi raises 25,000 euros in a single evening for independent journalism projects \u2014 described as \u201Cthe largest sum ever raised at a single event of this kind in Romania.\u201D 14 circles active across 10 cities. Cumulative: 180 projects and $280,766 raised since 2013."
+  },
+  {
+    year: 2017,
+    title: "First Vital Signs Reports in Romania",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "Community foundations in Bucharest and Iasi publish Romania\u2019s first Vital Signs reports \u2014 a methodology for measuring community wellbeing across multiple indicators. Strategic 7-year plans are developed for the CF network. 5 new CF groups are selected in December."
+  },
+  {
+    year: 2017,
+    title: "14th National Fundraising Conference: 39 Hours of Content",
+    category: "sector",
+    project: "National Fundraising Conference",
+    type: "milestone-project",
+    content: "The 14th edition of the National Fundraising Conference brings 142 participants from 76 organisations. 16 workshops across 7 domains. 20 speakers. 39 hours of content. 3 plenaries. This is the most comprehensively documented edition."
+  },
+  {
+    year: 2017,
+    title: "Gala: 307 Nominations, 400+ Participants",
+    category: "sector",
+    project: "Gala Oameni pentru Oameni",
+    type: "milestone-project",
+    content: "The 14th edition of the Gala Oameni pentru Oameni receives 307 eligible nominations and draws 400+ participants. The \u201CArhitectii Binelui\u201D (Architects of Good) category is introduced for individuals."
+  },
+  {
+    year: 2017,
+    title: "MagiCamp: 100,000 SMS Donations in Three Weeks",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "story-impact",
+    content: "MagiCamp, which runs a residential camp for children with cancer, launches a campaign on picdebine.ro for MagicHome. In three weeks, they receive over 100,000 SMS donations \u2014 not from one big donor, but from strangers who saw the campaign, reached for their phones, and typed a short code. That speed of mobilisation exists only because ARC spent two years negotiating infrastructure agreements."
+  },
+  {
+    year: 2017,
+    title: "Mihaela Perianu on Donor Circles",
+    category: "community",
+    project: "Donor Circles",
+    type: "story-testimonial",
+    content: "Donatia este o forma de a ne saluta si ajuta de la suflet la suflet. La cercul de donatori, am simtit energia de bine, de oameni de bine si de mediu sigur in care stii ca ceea ce dai nu e irosit, e folosit pentru a fi mai bine.\u201D \u2014 Mihaela Perianu, member of TFN Romania donor circle, 2017."
+  },
+  {
+    year: 2017,
+    title: "Tony Meyers: \u201CSchimba-ti papucii\u201D \u2014 See Through the Donor\u2019s Eyes",
+    category: "sector",
+    project: "National Fundraising Conference",
+    type: "story-impact",
+    content: "At the 2017 Conference, British fundraising consultant Tony Meyers runs a workshop called \u201CSchimba-ti papucii!\u201D (Change your shoes). The exercise: take off your fundraiser hat and sit in the chair of the donor. For many of the 142 professionals in the room, it is a reframing they carry back to their organisations."
+  },
+  {
+    year: 2017,
+    title: "Andreea: The Civic Activist Nobody Nominated",
+    category: "sector",
+    project: "Gala Oameni pentru Oameni",
+    type: "story-impact",
+    content: "The 2017 Gala introduces the \u201CArchitects of Good\u201D category. One nomination reads: \u201CDespre Andreea ar fi multe de spus. Ea a infiintat campania Doneaza un bon de masa. A donat fondurile stranse din vanzarea unor bratari unui copil in scaun cu rotile. Acum alearga la maraton pentru copiii cu autism.\u201D Andreea has no budget and no staff \u2014 she sees a need and does something about it."
+  },
+  {
+    year: 2017,
+    title: "Sibiu Marathon: 4,200 Donors Support 21 Causes",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "The Maratonul International Sibiu sees 4,200 donors supporting 21 community causes through the Fundatia Comunitara Sibiu. Swimathon and marathon events have become integral to the community foundations\u2019 fundraising infrastructure across Romania."
+  },
+  {
+    year: 2017,
+    title: "ARC as CSR Consultant for 10+ Companies",
+    category: "corporate",
+    project: "Payroll Giving & LBG",
+    type: "milestone-project",
+    content: "ARC works with Vodafone (CSR reporting), Raiffeisen Bank (SROI analysis), Ursus Breweries (GRI standards), Tenaris (programme evaluation), Deloitte (employee volunteering strategy), Lidl, Metropolitan Life, and AmCham. The shift: from philanthropic gesture to strategic investment."
+  },
+  // ---- 2018 ----
+  {
+    year: 2018,
+    title: "\u201CHope for Everyone, Strength from All\u201D Slogan Introduced",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC introduces its international slogan \u201CSperanta pentru fiecare, putere de la toti\u201D (Hope for everyone, strength from all). The report visualises ARC\u2019s full ecosystem: companies, NGOs, communities, donors, and the mechanisms connecting them. ARC articulates clearly that its value is in building infrastructure that allows others to create change independently."
+  },
+  {
+    year: 2018,
+    title: "Endowment Fund Launched: $450K with 2:1 Match",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC launches its endowment fund campaign for long-term financial sustainability. $200,000 is raised, with a 2:1 match bringing the total to $450,000. This is a strategic bet on ARC\u2019s permanence \u2014 building the financial foundation to sustain the organisation\u2019s infrastructure role indefinitely."
+  },
+  {
+    year: 2018,
+    title: "Daruieste Viata: 1,000,000th SMS Donation",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "Daruieste Viata receives its 1,000,000th SMS donation on ARC\u2019s picdebine.ro platform. 2.8 million SMS donations are sent across 75 campaigns by 46 organisations. 444,433 recurring donors (24.3% growth). The platform is mature and scaling."
+  },
+  {
+    year: 2018,
+    title: "Direct Debit Surpasses 50,000 Active Donors",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "milestone-project",
+    content: "The direct debit platform reaches 50,668 active donors, with 23,291 new donors joining in the year. 7.9 million RON raised. Average donation grows for the 4th consecutive year to 22.17 RON. 22 organisations benefit. The platform is delivering predictable revenue to the sector."
+  },
+  {
+    year: 2018,
+    title: "19 Community Foundations: 4 New Foundations Added",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "Four new community foundations are established in Caras-Severin, Buzau, Suceava, and Valcea, bringing the network to 19 foundations. 1.7 million more Romanians now have access to a community foundation."
+  },
+  {
+    year: 2018,
+    title: "Great Fundraising Masterclass: 78 Participants",
+    category: "sector",
+    project: "National Fundraising Conference",
+    type: "milestone-project",
+    content: "The 15th edition of the National Fundraising Conference draws 155 participants. A separate Great Fundraising Masterclass in October brings 78 participants. 5 editions of Cafeneaua de Fundraising bring 140 participants. The conference brand is extending into standalone events."
+  },
+  // ---- 2019 ----
+  {
+    year: 2019,
+    title: "Summitul Industriei Binelui (Good Industry Summit) Launched",
+    category: "sector",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC launches the Summit Industriei Binelui (Good Industry Summit) for \u201Cvizionari, strategi, oameni cu resurse\u201D (visionaries, strategists, people with resources). 130+ participants. Panels on Romania\u2019s philanthropic future, democratic participation, and the sector\u2019s economic weight. The Summit is the child of the Conference \u2014 the same community, a generation older, ready for a different conversation."
+  },
+  {
+    year: 2019,
+    title: "10 Millionth SMS Donation (November 2019)",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "In November 2019, the picdebine.ro platform reaches its 10 millionth SMS donation. 3,465,021 SMS donations are sent during the year across 87 campaigns. 8.3 million EUR raised. 22.5% year-on-year growth. Average 396 donations per hour."
+  },
+  {
+    year: 2019,
+    title: "Direct Debit: 65,885 Donors; 56% YoY Growth",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "milestone-project",
+    content: "The direct debit platform reaches 65,885 active donors (28,342 new). 539,487 transactions. 12,357,313 RON raised. 56% year-on-year growth \u2014 the fastest expansion year for direct debit. 38% annual donor retention rate."
+  },
+  {
+    year: 2019,
+    title: "19 Community Foundations Covering 50%+ of Romania",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "The network is stable at 19 community foundations covering more than 50% of Romania. From 2 foundations in 2008 to 19 in 11 years. The model ARC introduced to Romania is now self-governing across the country."
+  },
+  {
+    year: 2019,
+    title: "Largest National Fundraising Conference to Date: 179 Participants",
+    category: "sector",
+    project: "National Fundraising Conference",
+    type: "milestone-project",
+    content: "The 16th edition of the National Fundraising Conference is the largest ever at that time: 179 participants from 93 organisations. 18 workshops. 2 masterclasses. \u201CCea mai mare editie\u201D (The largest edition)."
+  },
+  {
+    year: 2019,
+    title: "Gala: 580+ Nominations \u2014 A Sector That Found Its Voice",
+    category: "sector",
+    project: "Gala Oameni pentru Oameni",
+    type: "milestone-project",
+    content: "The 15th edition of the Gala receives 580+ nominations \u2014 more than four times the 145 received in 2010. 320+ participants. 57 million lei in project value. The nominations growth represents 580 organisations or individuals who had done enough to make the case for recognition."
+  },
+  // ---- 2020 ----
+  {
+    year: 2020,
+    title: "COVID-19 Emergency Fund: 5.7 Million Lei in Weeks",
+    category: "emergency",
+    project: "Emergency Funds",
+    type: "milestone-arc",
+    content: "ARC launches the COVID-19 Emergency Fund, raising 5,703,033 lei (~1.2 million EUR). 96% comes from corporate sponsors. Despite having no prior experience in healthcare infrastructure procurement, ARC deploys within days: 11 ventilators, 3 PCR machines + 8,000 tests, 72,800 surgical masks, 8,450+ coveralls. 110+ medical units and 33 NGOs supplied. Civil society acts faster than the Romanian state."
+  },
+  {
+    year: 2020,
+    title: "SMS Platform: 49% Growth; 5.4 Million SMS",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "The picdebine.ro platform processes 5.4 million SMS donations \u2014 a 49% growth over 2019, driven by COVID. 129 campaigns. 59,974,578 RON raised (12.4 million EUR). 480,000 SMS are specifically for the COVID Emergency Fund. The platform proves its value as emergency infrastructure."
+  },
+  {
+    year: 2020,
+    title: "Community Foundations as Emergency Distribution Channel",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "Community foundations serve as the emergency fund distribution channel during COVID. Medical units in regions covered by community foundations receive equipment before their counterparts in regions without them. The foundations existed because ARC spent years building them; when the crisis came, the infrastructure was already there."
+  },
+  {
+    year: 2020,
+    title: "Dana P\u00EEr\u021Boc: \u201CThe NGO Sector Reached Hospitals Before the State\u201D",
+    category: "emergency",
+    project: "Emergency Funds",
+    type: "story-testimonial",
+    content: "Sistemul medical ne priveste pe toti, iar intarirea sa este o prioritate. De la inceputul pandemiei, organizatiile au fost primele care au acoperit nevoi in tara, inaintea statului.\u201D (The healthcare system concerns us all, and strengthening it is a priority. From the start of the pandemic, organisations were the first to cover needs in the country, before the state.) \u2014 Dana P\u00EEr\u021Boc, CEO ARC."
+  },
+  {
+    year: 2020,
+    title: "\u201CNu mai au masti deloc\u201D \u2014 Hospitals Running Out",
+    category: "emergency",
+    project: "Emergency Funds",
+    type: "story-impact",
+    content: "A hospital technician reports: \u201CNu mai au masti deloc. Au inceput sa le sterilizeze.\u201D (They\u2019ve run out of masks completely. They\u2019ve started sterilising them.) The state was still writing tenders. ARC had already launched its Emergency Fund. Within 48 hours, PCR machines were being negotiated. Within weeks, 11 ventilators and 72,800 surgical masks were distributed."
+  },
+  {
+    year: 2020,
+    title: "Over 80 NGOs Purchase EUR 14M+ in Medical Equipment in 7 Weeks",
+    category: "emergency",
+    project: "Emergency Funds",
+    type: "milestone-project",
+    content: "Across the nonprofit sector, over 80 organisations purchase medical equipment and supplies worth more than 13.95 million euros in the first seven weeks of the pandemic. ARC\u2019s Emergency Fund is one of the largest single contributions. The sector demonstrates its capacity as Romania\u2019s \u201CIndustry of Good.\u201D"
+  },
+  // ---- 2021 ----
+  {
+    year: 2021,
+    title: "ARC 20th Anniversary: From 3 to 20 Staff",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC celebrates its 20th anniversary. The organisation has grown from 3 people who \u201Cjust wanted to publish a fundraising manual\u201D to 20 staff who have supported hundreds of organisations and built trusted networks. 13 free learning resources are launched for newsletter subscribers (fundraising, communications, social media, donor care, fiscal benefits)."
+  },
+  {
+    year: 2021,
+    title: "20 Millionth SMS Donation (25 October 2021)",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "On 25 October 2021, the picdebine.ro platform reaches its 20 millionth SMS donation. 5.1 million SMS are sent during the year. 67.2 million RON raised. 140 campaigns. 100+ organisations. Monthly average: 400,000 donations; peak month (April): 480,000. The platform is 10 years old."
+  },
+  {
+    year: 2021,
+    title: "Direct Debit: 70,092 Donors; Platform 10 Years Old",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "milestone-project",
+    content: "The direct debit platform reaches 70,092 active donors. 603,298 transactions. 14,479,365 RON raised. Average donation: 24 RON. The platform celebrates its 10th anniversary. Some donors have been giving continuously since 2012 \u2014 9+ years of unbroken commitment."
+  },
+  {
+    year: 2021,
+    title: "Fundraising School: 53 Organisations in Two Cohorts",
+    category: "sector",
+    project: "Fundraising School",
+    type: "milestone-project",
+    content: "The Fundraising School runs its spring cohort (24 organisations) and autumn cohort (29 organisations). 80+ enrolled across all training programmes. 21 implementation grants (~5,000 EUR each) awarded. 23 organisations develop 3-year fundraising plans. The school format is now fully structured as cohort-based learning."
+  },
+  {
+    year: 2021,
+    title: "First Hybrid National Fundraising Conference",
+    category: "sector",
+    project: "National Fundraising Conference",
+    type: "milestone-project",
+    content: "The 17th edition of the National Fundraising Conference is held in hybrid format for the first time (online + 2 days in-person). 100+ professionals from across Romania participate. After the 2020 COVID cancellation, the Conference returns in a new format."
+  },
+  {
+    year: 2021,
+    title: "Florentina: \u201CI Thought I Was the Only One Who Didn\u2019t Know Anything\u201D",
+    category: "sector",
+    project: "Fundraising School",
+    type: "story-testimonial",
+    content: "Credeam ca sunt singura care nu stie nimic. Pentru mine a fost o experienta complet noua... E minunat ce am invatat aici si am prins curaj sa exprim emotie. Am incredere ca tot ce voi face va fi de impact.\u201D \u2014 Florentina, Fundraising School participant. Most participants arrive carrying the weight of isolation \u2014 the sense that everyone else knows how to do this. The School puts 20\u201330 people in the same room and lets them discover that nobody knew how."
+  },
+  {
+    year: 2021,
+    title: "Seba: \u201CAfter 3 Years, I Do Only Fundraising\u201D",
+    category: "sector",
+    project: "Fundraising School",
+    type: "story-testimonial",
+    content: "Dupa 3 ani, oficial, din august fac doar fundraising... Am castigat faptul ca am discutat cu toti membrii de board... Acum avem un plan pentru 3 ani, stim ce vrem sa obtinem impreuna si vom testa si o campanie de digital.\u201D \u2014 Seba, Fundraising School participant. The School made possible a career shift: not just teaching skills, but helping Seba convince the board that fundraising was worth a full-time salary."
+  },
+  {
+    year: 2021,
+    title: "Ioana\u2019s Letter: \u201CThe Best Course Ever for NGOs\u201D",
+    category: "sector",
+    project: "Fundraising School",
+    type: "story-testimonial",
+    content: "Voiam sa iti multumesc pentru bursa la Scoala de Fundraising, de departe cel mai tare curs ever pentru ONG-uri... deja am implementat multe schimbari... e exact ce aveam nevoie sa ma remotivez in acest domeniu.\u201D \u2014 Ioana, writing after receiving a scholarship to the Fundraising School. In a sector where burnout is common and resources are scarce, re-motivation is not a soft benefit \u2014 it is the thing that keeps people working."
+  },
+  // ---- 2022 ----
+  {
+    year: 2022,
+    title: "Ukraine Emergency Fund: 21,000 Beneficiaries",
+    category: "emergency",
+    project: "Emergency Funds",
+    type: "milestone-arc",
+    content: "ARC launches \u201CSperanta pentru Ucraina. Putere de la toti\u201D (Hope for Ukraine. Power from All) in response to Russia\u2019s invasion. 2,758,959 RON raised. 34 grants awarded to 28 organisations across 14 counties. 21,000 direct beneficiaries. The fund moves from emergency border infrastructure to medium-term integration support: language courses, autism therapy, elder care, legal aid, psychological support. 7-organisation consortium."
+  },
+  {
+    year: 2022,
+    title: "SMS Platform Peak: 5.7 Million SMS; 751,000+ for Ukraine",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "The picdebine.ro platform reaches its largest annual SMS count: 5.7 million. 76,417,898 RON total (13.4 million EUR). 661+ donations per hour. Ukraine campaigns raise 2 million+ EUR. The platform acts as crisis infrastructure for the second time in three years."
+  },
+  {
+    year: 2022,
+    title: "Direct Debit: 81,700 Donors (Peak)",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "milestone-project",
+    content: "The direct debit platform reaches its peak of 81,700 active donors (16.5% growth over 2021). 15,918,284 RON raised. 28 organisations. Average donation: 24.77 RON. Some donors have been giving continuously for 10+ years."
+  },
+  {
+    year: 2022,
+    title: "Community Foundations: EUR 18M Distributed Since 2008",
+    category: "community",
+    project: "Community Foundations",
+    type: "milestone-project",
+    content: "19 community foundations covering 50%+ of Romania have collectively distributed 18 million EUR to local communities since 2008. During the Ukraine crisis, the CF network serves as the distribution infrastructure for emergency aid across 14 counties \u2014 the same role it played during COVID two years earlier."
+  },
+  {
+    year: 2022,
+    title: "First Gala Fundraiserilor",
+    category: "sector",
+    project: "National Fundraising Conference",
+    type: "milestone-project",
+    content: "The 18th edition of the National Fundraising Conference draws 170 participants from 75 organisations in hybrid format. A masterclass by Jen Shang on donor psychology is held. ARC also holds the first Gala Fundraiserilor on 7 June \u2014 a new event recognising fundraising professionals specifically."
+  },
+  {
+    year: 2022,
+    title: "Sasha Diedok, Age 14, from Mariupol",
+    category: "emergency",
+    project: "Emergency Funds",
+    type: "story-testimonial",
+    content: "Razboiul meu a inceput in 2014 (prima invazie rusa)... Dupa aceea nu m-am mai intors niciodata in orasul in care m-am nascut... Nici nu mi-am putut imagina atunci ca va fi complet distrus de razboi.\u201D \u2014 Sasha Diedok, age 14, displaced from Mariupol. The fund reached her and thousands of others not just with emergency supplies but with continuity: language courses, psychological support, autism therapy."
+  },
+  {
+    year: 2022,
+    title: "The Mother at Vama Siret",
+    category: "emergency",
+    project: "Emergency Funds",
+    type: "story-testimonial",
+    content: "At the Vama Siret border crossing in the first days of March 2022, a mother separated from her husband who stayed to fight said simply: \u201CMie mi-e frica si eu nu am unde sa ma duc.\u201D (I\u2019m scared and I have nowhere to go.) The Speranta pentru Ucraina fund was built around that sentence \u2014 not just shelter and food, but a place to go that felt like something more than a transit point."
+  },
+  // ---- 2023 ----
+  {
+    year: 2023,
+    title: "1,400+ NGOs Sign Open Letter Defending Sponsorship Law",
+    category: "advocacy",
+    project: "Tax Redirection",
+    type: "milestone-arc",
+    content: "In August 2023, proposed Fiscal Code changes threaten to eliminate corporate sponsorship mechanisms. Over 1,400 organisations sign an open letter demanding protection \u2014 the largest civil society collective action in Romania in recent memory. ARC helps coordinate the sector\u2019s response. The sponsorship facilitation is preserved. The capacity to mobilise 1,400 organisations around a single advocacy objective is itself an ARC product: Conference alumni, Fundraising School graduates, community foundation leaders."
+  },
+  {
+    year: 2023,
+    title: "1 in 3 Salaried Workers Redirect Income Tax",
+    category: "advocacy",
+    project: "Tax Redirection",
+    type: "milestone-project",
+    content: "ARC\u2019s study \u201CCat de generosi sunt romanii?\u201D (How generous are Romanians?) reveals that 1 in 3 salaried workers redirect their income tax through the 3.5% mechanism. 50% of urban Romanians donated in 2023. The mechanism that began with a campaign for a 1% provision in 2005 is now part of Romania\u2019s civic DNA."
+  },
+  {
+    year: 2023,
+    title: "SMS Platform: 5.6 Million SMS; 180 Campaigns",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "5.6 million SMS donations are sent across 180 campaigns. 75,577,504 RON raised. Average 644 donations per hour. 59.8 million RON disbursed to NGOs. The platform maintains its scale even without the emergency-driven spikes of 2020 and 2022."
+  },
+  {
+    year: 2023,
+    title: "Direct Debit: 640,000 \u201CGesturi de Incredere\u201D",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "milestone-project",
+    content: "640,000 direct debit transactions \u2014 \u201C640,000 gesturi de incredere\u201D (acts of trust). 71,000+ active donors. 28 organisations. Average donation rises to 25.49 RON (up from 17.5 RON in 2012). 16,469,009 RON raised. 6M+ EUR raised in 2022\u20132023 combined."
+  },
+  {
+    year: 2023,
+    title: "19th National Fundraising Conference: 200 Participants, 102 Organisations",
+    category: "sector",
+    project: "National Fundraising Conference",
+    type: "milestone-project",
+    content: "The 19th edition of the National Fundraising Conference brings 200 participants from 102 organisations \u2014 the largest edition to date. 22 speakers. 20 workshops and plenaries. Theme: \u201CEmotia e curaj\u201D (Emotion is courage). Separate masterclass with Mike Johnston: 75 participants from 25 organisations."
+  },
+  {
+    year: 2023,
+    title: "Digital Fundraising School Launched",
+    category: "sector",
+    project: "Fundraising School",
+    type: "milestone-project",
+    content: "ARC launches a digital fundraising school in partnership with Institutul de Cercetare Fagaras and Active Citizens Fund Romania. 14 organisations participate in a mentoring and consultancy programme specifically focused on digital fundraising capabilities."
+  },
+  {
+    year: 2023,
+    title: "International Learning: UK and Norway",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC colleagues visit the UK and Norway to learn from fundraising experts with 30+ years of experience. These learning visits bring back best practices and reinforce ARC\u2019s position as a connector between international fundraising knowledge and the Romanian sector."
+  },
+  // ---- 2024 ----
+  {
+    year: 2024,
+    title: "Nonprofit Sector: 1.54% of Romanian GDP; 127,000 Jobs",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "Research shows the Romanian nonprofit sector contributes 1.54% of GDP and sustains 127,000 jobs. The mechanisms ARC built over 23 years \u2014 the 3.5% tax redirection, the SMS and direct debit platform, the community foundations \u2014 are key funding sources that make this economic weight possible."
+  },
+  {
+    year: 2024,
+    title: "10,000-Signature Petition to Protect Sponsorship Law",
+    category: "advocacy",
+    project: "Tax Redirection",
+    type: "milestone-project",
+    content: "In 2024 \u2014 an electoral year with a volatile legislative environment \u2014 the sponsorship law comes under threat again. ARC organises a petition. 10,000 signatures are collected. CEO Dana P\u00EEr\u021Boc describes the 10,000th signature as \u201Cimensa\u201D (enormous): \u201Cnot a large amount but a specific moment \u2014 the person who signed and pushed the count from 9,999 to 10,000.\u201D"
+  },
+  {
+    year: 2024,
+    title: "SMS Platform: 5.76 Million SMS; 228 Campaigns; 557,000 Monthly Donors",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "5.76 million SMS donations sent across 228 campaigns. 13.7 million EUR raised. 657 donations per hour. 557,000 monthly donors (SMS + direct debit combined). 8,000 new 10 EUR recurring donations. The platform that started with 17 campaigns and ~200,000 donors in 2012 has grown to a 228-campaign, 557,000-donor infrastructure in 13 years."
+  },
+  {
+    year: 2024,
+    title: "Direct Debit: 652,974 Transactions; 17 Million RON",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "milestone-project",
+    content: "652,974 direct debit transactions processed. 17 million RON raised (3.38 million EUR). 28 campaigns. Average 70 donations per day. From 432 donors in 2012 to 652,974 annual transactions: a 1,512-fold increase in 12 years. Some donors have been giving continuously for 12+ years \u2014 144 monthly decisions to keep going, made once and never reconsidered."
+  },
+  {
+    year: 2024,
+    title: "20th National Fundraising Conference: 225+ Participants (Largest Ever)",
+    category: "sector",
+    project: "National Fundraising Conference",
+    type: "milestone-project",
+    content: "The 20th edition of the National Fundraising Conference brings 225+ participants \u2014 the largest gathering in the event\u2019s history. 16 workshops. A masterclass with Paul de Gregorio on Building Big Digital Movements draws 75 additional participants. In 20 years, the Conference has seen participants become speakers and 2-staff organisations return with 20."
+  },
+  {
+    year: 2024,
+    title: "50 NGOs Supported in Digital Fundraising Programme",
+    category: "sector",
+    project: "Fundraising School",
+    type: "milestone-project",
+    content: "The digital fundraising school supports approximately 50 NGOs. 150+ organisations have been through the Fundraising School programme since its inception. ARC also maps 303 education-sector NGOs, finding 70% focused on inclusive education. The school has evolved from standalone events to a comprehensive capacity-building pipeline."
+  },
+  {
+    year: 2024,
+    title: "ARC Budget Reaches 19.8 Million RON",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC\u2019s own operating revenues reach 19,786,749 RON (approximately $4.4 million USD). This excludes the SMS and direct debit flow-through: SMS flow-through alone is 76.1 million RON; direct debit flow-through is 16.9 million RON. From a budget of $86,974 in 2002, ARC has grown 50-fold in 22 years."
+  },
+  {
+    year: 2024,
+    title: "1 in 2 Urban Romanians Donated; 750,000+ SMS Supporters in 5 Years",
+    category: "arc",
+    project: "ARC",
+    type: "milestone-project",
+    content: "1 in 2 urban Romanians donated in 2023. Over 750,000 people supported causes via SMS in the previous five years. The opening quote of the year: \u201CMany little people, in little places, doing little things, can change the world\u201D (Eduardo Galeano). Romania\u2019s philanthropic culture has matured into a measurable civic practice."
+  },
+  // ---- 2025 ----
+  {
+    year: 2025,
+    title: "45 Million Total Donations; EUR 123M+ Raised via picdebine.ro",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "milestone-project",
+    content: "Cumulative total by end 2025: 45 million+ donations (SMS + direct debit combined) and 123 million+ EUR raised through the picdebine.ro platform since its launch. 557,000+ monthly donors to at least one cause. The infrastructure that started with a two-year negotiation between ARC, 4 telecoms, 6 banks, and the National Banking Authority has become the backbone of Romanian individual giving."
+  },
+  // ---- Undated / Cross-Cutting (assigned to 2025) ----
+  {
+    year: 2025,
+    title: "Daruieste Viata: A Hospital Built by Text Message",
+    category: "donation",
+    project: "picdebine SMS",
+    type: "story-impact",
+    content: "Through recurring SMS donations \u2014 small amounts from tens of thousands of people, month after month \u2014 Daruieste Viata became the first organisation to raise over 1 million EUR via a single SMS campaign (2017). Half of the funding for Romania\u2019s first dedicated paediatric oncology hospital came via text donations. The hospital opened. It exists because 50 bani at a time, hundreds of thousands of Romanians collectively decided it should."
+  },
+  {
+    year: 2025,
+    title: "The Donor Who Never Stopped (12 Years of Direct Debit)",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "story-impact",
+    content: "Some donors have been giving every month through direct debit for 12 consecutive years. That is 144 monthly decisions to keep going, made once and then never reconsidered. They set up the debit in 2012 and the system has been taking care of the rest ever since. There is no single moment of generosity here \u2014 just a sustained relationship between a person and a cause, made possible by infrastructure ARC spent two years building."
+  },
+  {
+    year: 2025,
+    title: "The Predictability Revolution",
+    category: "donation",
+    project: "picdebine Direct Debit",
+    type: "story-impact",
+    content: "Before direct debit, Romanian NGOs raised money grant by grant, campaign by campaign. Revenue was uncertain; planning was difficult; organisations lived quarter to quarter. An NGO director described it simply: \u201CI used to know in February what I had. Now I know in January what I\u2019ll have in December.\u201D That sentence \u2014 the ability to plan \u2014 is what the direct debit system gave the sector. It didn\u2019t just move money. It changed how organisations could think about the future."
+  },
+  {
+    year: 2025,
+    title: "Fondul Stiintescu: Science for 15,000 Students",
+    category: "community",
+    project: "Community Foundations",
+    type: "story-impact",
+    content: "Fondul Stiintescu (Science Fund) finances 126 projects and reaches approximately 15,000 students. The grants are small \u2014 typically a few thousand lei \u2014 but they fund equipment, field trips, and experiments that schools couldn\u2019t otherwise afford. In a school system still recovering from decades of underinvestment, a 3,000 lei grant can mean the difference between a science lesson described from a textbook and one conducted in the lab."
+  },
+  {
+    year: 2025,
+    title: "200 People in Covasna",
+    category: "community",
+    project: "Donor Circles",
+    type: "story-impact",
+    content: "In 2016, the Fundatia Comunitara Covasna hosted its donor circle. 200 people attended. 150 of them donated. For a town that size, in a region not known for wealthy philanthropy, that evening represented something remarkable: a community showing up for itself. The chain: ARC to community foundation to donor circle to 150 donors in a room \u2014 is how infrastructure becomes culture."
+  },
+  {
+    year: 2025,
+    title: "ARC Identity: \u201CThe Mother of the Father of the NGO\u201D",
+    category: "arc",
+    project: "ARC",
+    type: "story-impact",
+    content: "When ARC colleagues described their organisation\u2019s role, one phrase emerged: \u201CThe mother of the father of the ong.\u201D ARC is a meta-NGO: a space above, facilitating services and consultancy for the development of organisations and civil society. Other phrases: \u201CMultiplicarea binelui\u201D (Multiplying good). \u201CNu apartiinem unuil altuia\u201D (We belong to each other). \u201CUn fir logic despre cifre \u2014 de a crea capacitate si mecanisme care merg mai departe fara noi\u201D (A logical thread about numbers \u2014 creating capacity and mechanisms that go on without us)."
+  },
+  {
+    year: 2025,
+    title: "ARC as European Model",
+    category: "arc",
+    project: "ARC",
+    type: "story-impact",
+    content: "At the Philea (Philanthropy Europe Association) conference, ARC is recognised as a model for Eastern European countries. Romania has resolved issues that Hungary, Poland, and Slovakia still need to address, now facing many more obstacles. ARC brought European-level subjects to the Romanian sector before they were required."
+  },
+  {
+    year: 2025,
+    title: "ARC\u2019s Fundraising Profession Recognised in COR",
+    category: "sector",
+    project: "ARC",
+    type: "milestone-arc",
+    content: "ARC is responsible for the official recognition of the fundraising profession in Romania\u2019s COR (Clasificarea Ocupatiilor din Romania) \u2014 the national occupational classification. The specialisation \u201Cmanager/responsabil in strangerea de fonduri\u201D is introduced, giving institutional legitimacy to a profession that ARC helped create from scratch."
+  }
+];
+
+// ============================================================
+// CATEGORY LABELS & COLOURS
+// ============================================================
+const CATEGORY_META = {
+  arc:       { label: "ARC",         color: "#1A1A1A" },
+  donation:  { label: "Donation",    color: "#D4870A" },
+  community: { label: "Community",   color: "#2D6A4F" },
+  sector:    { label: "Sector",      color: "#2166AC" },
+  advocacy:  { label: "Advocacy",    color: "#762A83" },
+  emergency: { label: "Emergency",   color: "#C0392B" },
+  corporate: { label: "Corp./Youth", color: "#1D7A7A" }
+};
+
+const TYPE_LABELS = {
+  "milestone-arc":     "Milestone",
+  "milestone-project": "Milestone",
+  "story-testimonial": "Testimonial",
+  "story-impact":      "Story"
+};
+
+// ============================================================
+// BUILD CARD STREAM
+// ============================================================
+function buildStream() {
+  const stream = document.getElementById("cardStream");
+  let currentYear = null;
+  let isFirst = true;
+
+  CARDS.forEach((card, idx) => {
+    // Year marker
+    if (card.year !== currentYear) {
+      currentYear = card.year;
+      const marker = document.createElement("div");
+      marker.className = "year-marker" + (isFirst ? " first" : "");
+      marker.dataset.year = card.year;
+      marker.innerHTML = `
+        <span class="year-marker-number">${card.year}</span>
+        <div class="year-marker-line"></div>
+      `;
+      stream.appendChild(marker);
+      isFirst = false;
+    }
+
+    // Card element
+    const el = document.createElement("div");
+    el.className = "card";
+    el.dataset.category = card.category;
+    el.dataset.type = card.type;
+    el.dataset.year = card.year;
+    el.dataset.index = idx;
+
+    const catMeta = CATEGORY_META[card.category] || { label: card.category, color: "#999" };
+
+    el.innerHTML = `
+      <div class="card-header">
+        <span class="card-year">${card.year}</span>
+        <span class="card-pill" data-category="${card.category}">${catMeta.label}</span>
+      </div>
+      <div class="card-title">${card.title}</div>
+      <div class="card-content">${card.content}</div>
+      <div class="card-footer">
+        <span class="card-project">${card.project}</span>
+        <span class="card-type-label">${TYPE_LABELS[card.type] || card.type}</span>
+      </div>
+    `;
+
+    stream.appendChild(el);
+  });
+}
+
+// ============================================================
+// INTERSECTION OBSERVER — entrance animations
+// ============================================================
+function initScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  document.querySelectorAll(".card").forEach(card => {
+    observer.observe(card);
+  });
+}
+
+// ============================================================
+// FILTERING
+// ============================================================
+let activeFilter = "all";
+
+function applyFilter(filter) {
+  activeFilter = filter;
+
+  // Update button states
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === filter);
+  });
+
+  const cards = document.querySelectorAll(".card");
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const match = filter === "all" || card.dataset.category === filter;
+    if (match) {
+      card.classList.remove("card-hidden");
+      visibleCount++;
+      // Re-trigger visibility if it was already scrolled past
+      if (!card.classList.contains("visible")) {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          card.classList.add("visible");
+        }
+      }
+    } else {
+      card.classList.add("card-hidden");
+    }
+  });
+
+  // Update year markers — hide if no visible cards in that year
+  const yearMarkers = document.querySelectorAll(".year-marker");
+  yearMarkers.forEach(marker => {
+    const year = marker.dataset.year;
+    const hasVisible = Array.from(cards).some(
+      c => c.dataset.year === year && !c.classList.contains("card-hidden")
+    );
+    marker.classList.toggle("hidden", !hasVisible);
+  });
+
+  // Update count
+  document.getElementById("cardCount").textContent =
+    visibleCount + " of " + CARDS.length + " cards";
+}
+
+// ============================================================
+// FILTER BAR SHADOW ON SCROLL
+// ============================================================
+function initFilterBarScroll() {
+  const filterBar = document.getElementById("filterBar");
+  window.addEventListener("scroll", () => {
+    filterBar.classList.toggle("scrolled", window.scrollY > 100);
+  }, { passive: true });
+}
+
+// ============================================================
+// BACK TO TOP BUTTON
+// ============================================================
+function initBackToTop() {
+  const btn = document.getElementById("backToTop");
+  window.addEventListener("scroll", () => {
+    btn.classList.toggle("show", window.scrollY > window.innerHeight);
+  }, { passive: true });
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener("DOMContentLoaded", () => {
+  buildStream();
+  initScrollAnimations();
+  initFilterBarScroll();
+  initBackToTop();
+
+  // Filter button clicks
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      applyFilter(btn.dataset.filter);
+    });
+  });
+
+  // Set initial count
+  document.getElementById("cardCount").textContent =
+    CARDS.length + " of " + CARDS.length + " cards";
+});
+</script>
+</body>
+</html>
